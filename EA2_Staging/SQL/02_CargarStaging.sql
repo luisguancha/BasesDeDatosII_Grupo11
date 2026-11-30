@@ -1,9 +1,4 @@
--- Evidencia de aprendizaje 2: traslado completo de Jardineria a Staging.
--- Motor: MySQL 8.x. Ejecutar una sola vez sobre las ocho tablas destino vacias.
--- Requiere jardineria cargada con la fuente EA2 corregida y la estructura de 01.
--- Se conservan todas las columnas, codigos y registros, incluidos valores NULL.
--- Si aparece un error, detener la ejecucion y usar ROLLBACK en la misma conexion.
--- El cliente debe interrumpirse ante errores para no confirmar una carga parcial.
+
 
 SET NAMES utf8mb4;
 USE staging_jardineria;
