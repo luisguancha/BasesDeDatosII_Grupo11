@@ -1,0 +1,7 @@
+Confirmaciones de la integración de actividades y pruebas. Las fechas son las fechas reales de confirmación en Git.
+
+76a6d12 | 2026-11-29T22:13:45-05:00 | Organiza el informe, el modelo y las consultas de la EA1
+9e9ac46 | 2026-11-29T22:13:46-05:00 | Integra la entrega final de Staging y sus respaldos de la EA2
+0e26e38 | 2026-11-29T22:13:46-05:00 | Integra el proceso ETL, el modelo a color y los respaldos de la EA3
+964980a | 2026-11-29T22:13:47-05:00 | Agrega 176 controles de calidad, tratamiento de fechas y resultados reales
+69a5606 | 2026-11-29T22:13:47-05:00 | Agrega la portada y el enlace del repositorio para la EA4
