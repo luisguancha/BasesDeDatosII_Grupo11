@@ -1,6 +1,4 @@
-﻿-- SQL Server 2012 o superior. Ejecutar solo para crear la fuente desde cero.
--- Conserva los 8 conjuntos de datos del archivo entregado.
--- No elimina ni sobrescribe una base existente. Si ya tiene jardineria, use 01.
+
 SET NOCOUNT ON;
 IF DB_ID(N'jardineria') IS NOT NULL
     THROW 50000, N'La base jardineria ya existe. No se modificó. Revísela y continúe con 01 si corresponde.', 1;
