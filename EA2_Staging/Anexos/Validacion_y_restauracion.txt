@@ -1,0 +1,150 @@
+EJECUCIÓN REAL EN MYSQL 8.4.8
+Presentación individual - Grupo 11
+
+CONTEOS
++--------------------+--------+---------+
+| tabla              | origen | staging |
++--------------------+--------+---------+
+| oficina            |      9 |       9 |
+| categoria_producto |      5 |       5 |
+| cliente            |     36 |      36 |
+| detalle_pedido     |    318 |     318 |
+| empleado           |     31 |      31 |
+| pago               |     26 |      26 |
+| pedido             |    115 |     115 |
+| producto           |    276 |     276 |
++--------------------+--------+---------+
+
+COMPARACIÓN DE TODAS LAS COLUMNAS Y LLAVES
+[
+  {
+    "tabla": "categoria_producto",
+    "origen": "5",
+    "destino": "5",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  },
+  {
+    "tabla": "cliente",
+    "origen": "36",
+    "destino": "36",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  },
+  {
+    "tabla": "detalle_pedido",
+    "origen": "318",
+    "destino": "318",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  },
+  {
+    "tabla": "empleado",
+    "origen": "31",
+    "destino": "31",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  },
+  {
+    "tabla": "oficina",
+    "origen": "9",
+    "destino": "9",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  },
+  {
+    "tabla": "pago",
+    "origen": "26",
+    "destino": "26",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  },
+  {
+    "tabla": "pedido",
+    "origen": "115",
+    "destino": "115",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  },
+  {
+    "tabla": "producto",
+    "origen": "276",
+    "destino": "276",
+    "faltantes": "0",
+    "sobrantes": "0",
+    "diferentes": "0"
+  }
+]
+
+RELACIONES EN STAGING
+[
+  {
+    "relacion": "cliente.ID_empleado_rep_ventas -> empleado.ID_empleado",
+    "huerfanos": "0"
+  },
+  {
+    "relacion": "detalle_pedido.ID_pedido -> pedido.ID_pedido",
+    "huerfanos": "0"
+  },
+  {
+    "relacion": "detalle_pedido.ID_producto -> producto.ID_producto",
+    "huerfanos": "0"
+  },
+  {
+    "relacion": "empleado.ID_jefe -> empleado.ID_empleado",
+    "huerfanos": "0"
+  },
+  {
+    "relacion": "empleado.ID_oficina -> oficina.ID_oficina",
+    "huerfanos": "0"
+  },
+  {
+    "relacion": "pago.ID_cliente -> cliente.ID_cliente",
+    "huerfanos": "0"
+  },
+  {
+    "relacion": "pedido.ID_cliente -> cliente.ID_cliente",
+    "huerfanos": "0"
+  },
+  {
+    "relacion": "producto.Categoria -> categoria_producto.Id_Categoria",
+    "huerfanos": "0"
+  }
+]
+
+TOTALES
+[
+  {
+    "base": "jardineria",
+    "detalles": "318",
+    "unidades": "8540",
+    "importe": "217738.00"
+  },
+  {
+    "base": "staging_jardineria",
+    "detalles": "318",
+    "unidades": "8540",
+    "importe": "217738.00"
+  }
+]
+
+PRUEBA DE RESTAURACIÓN
+[
+  {
+    "archivo": "BK_jardineria.sql",
+    "restauracion_correcta": true,
+    "sha256": "6db098e43e2844ef52e7523b6460cf067c3f70ba7e7b71cd31884e3d2d771719"
+  },
+  {
+    "archivo": "BK_staging_jardineria.sql",
+    "restauracion_correcta": true,
+    "sha256": "bf3c26138be667745247914a4d979bc1f877ae2863557490b47945027c57b5b1"
+  }
+]

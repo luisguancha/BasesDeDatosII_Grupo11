@@ -1,0 +1,455 @@
+{
+  "motor": {
+    "version": "8.4.8",
+    "puerto": "3307",
+    "caracteres": "utf8mb4"
+  },
+  "comparacion": [
+    {
+      "tabla": "categoria_producto",
+      "origen": "5",
+      "destino": "5",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "cliente",
+      "origen": "36",
+      "destino": "36",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "detalle_pedido",
+      "origen": "318",
+      "destino": "318",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "empleado",
+      "origen": "31",
+      "destino": "31",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "oficina",
+      "origen": "9",
+      "destino": "9",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "pago",
+      "origen": "26",
+      "destino": "26",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "pedido",
+      "origen": "115",
+      "destino": "115",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "producto",
+      "origen": "276",
+      "destino": "276",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    }
+  ],
+  "estructura_igual": true,
+  "relaciones_origen": [
+    {
+      "relacion": "cliente.ID_empleado_rep_ventas -> empleado.ID_empleado",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "detalle_pedido.ID_pedido -> pedido.ID_pedido",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "detalle_pedido.ID_producto -> producto.ID_producto",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "empleado.ID_jefe -> empleado.ID_empleado",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "empleado.ID_oficina -> oficina.ID_oficina",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "pago.ID_cliente -> cliente.ID_cliente",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "pedido.ID_cliente -> cliente.ID_cliente",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "producto.Categoria -> categoria_producto.Id_Categoria",
+      "huerfanos": "0"
+    }
+  ],
+  "relaciones_staging": [
+    {
+      "relacion": "cliente.ID_empleado_rep_ventas -> empleado.ID_empleado",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "detalle_pedido.ID_pedido -> pedido.ID_pedido",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "detalle_pedido.ID_producto -> producto.ID_producto",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "empleado.ID_jefe -> empleado.ID_empleado",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "empleado.ID_oficina -> oficina.ID_oficina",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "pago.ID_cliente -> cliente.ID_cliente",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "pedido.ID_cliente -> cliente.ID_cliente",
+      "huerfanos": "0"
+    },
+    {
+      "relacion": "producto.Categoria -> categoria_producto.Id_Categoria",
+      "huerfanos": "0"
+    }
+  ],
+  "totales": [
+    {
+      "base": "jardineria",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    },
+    {
+      "base": "staging_jardineria",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    }
+  ],
+  "pagos": [
+    {
+      "total": "197940.00"
+    }
+  ],
+  "calidad": {
+    "entregas_anteriores": "3",
+    "entregados_sin_fecha": "3",
+    "pedidos_sin_detalle": "0"
+  },
+  "producto_mas_vendido": [
+    {
+      "ID_producto": "AR-008",
+      "nombre": "Thymus Citriodra (Tomillo limón)",
+      "unidades": "450"
+    }
+  ],
+  "ventas_anuales": [
+    {
+      "anio": "2006",
+      "pedidos": "2",
+      "lineas": "12",
+      "unidades": "182",
+      "importe": "2120.00"
+    },
+    {
+      "anio": "2007",
+      "pedidos": "5",
+      "lineas": "25",
+      "unidades": "384",
+      "importe": "12593.00"
+    },
+    {
+      "anio": "2008",
+      "pedidos": "21",
+      "lineas": "72",
+      "unidades": "1953",
+      "importe": "33586.00"
+    },
+    {
+      "anio": "2009",
+      "pedidos": "33",
+      "lineas": "69",
+      "unidades": "1630",
+      "importe": "30152.00"
+    }
+  ],
+  "categorias": [
+    {
+      "categoria": "Ornamentales",
+      "productos": "154"
+    },
+    {
+      "categoria": "Frutales",
+      "productos": "108"
+    },
+    {
+      "categoria": "Aromáticas",
+      "productos": "10"
+    },
+    {
+      "categoria": "Herramientas",
+      "productos": "4"
+    },
+    {
+      "categoria": "Herbaceas",
+      "productos": "0"
+    }
+  ],
+  "estados": [
+    {
+      "estado": "Entregado",
+      "pedidos": "61"
+    },
+    {
+      "estado": "Pendiente",
+      "pedidos": "30"
+    },
+    {
+      "estado": "Rechazado",
+      "pedidos": "24"
+    }
+  ],
+  "respaldos": [
+    {
+      "base": "jardineria",
+      "archivo": "BK_jardineria.sql",
+      "bytes": 118809,
+      "sha256": "6db098e43e2844ef52e7523b6460cf067c3f70ba7e7b71cd31884e3d2d771719",
+      "restauracion_correcta": true,
+      "filas": [
+        {
+          "tabla": "categoria_producto",
+          "origen": "5",
+          "destino": "5",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "cliente",
+          "origen": "36",
+          "destino": "36",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "detalle_pedido",
+          "origen": "318",
+          "destino": "318",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "empleado",
+          "origen": "31",
+          "destino": "31",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "oficina",
+          "origen": "9",
+          "destino": "9",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "pago",
+          "origen": "26",
+          "destino": "26",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "pedido",
+          "origen": "115",
+          "destino": "115",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "producto",
+          "origen": "276",
+          "destino": "276",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        }
+      ],
+      "relaciones": [
+        {
+          "relacion": "cliente.ID_empleado_rep_ventas -> empleado.ID_empleado",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "detalle_pedido.ID_pedido -> pedido.ID_pedido",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "detalle_pedido.ID_producto -> producto.ID_producto",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "empleado.ID_jefe -> empleado.ID_empleado",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "empleado.ID_oficina -> oficina.ID_oficina",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "pago.ID_cliente -> cliente.ID_cliente",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "pedido.ID_cliente -> cliente.ID_cliente",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "producto.Categoria -> categoria_producto.Id_Categoria",
+          "huerfanos": "0"
+        }
+      ]
+    },
+    {
+      "base": "staging_jardineria",
+      "archivo": "BK_staging_jardineria.sql",
+      "bytes": 118841,
+      "sha256": "bf3c26138be667745247914a4d979bc1f877ae2863557490b47945027c57b5b1",
+      "restauracion_correcta": true,
+      "filas": [
+        {
+          "tabla": "categoria_producto",
+          "origen": "5",
+          "destino": "5",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "cliente",
+          "origen": "36",
+          "destino": "36",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "detalle_pedido",
+          "origen": "318",
+          "destino": "318",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "empleado",
+          "origen": "31",
+          "destino": "31",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "oficina",
+          "origen": "9",
+          "destino": "9",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "pago",
+          "origen": "26",
+          "destino": "26",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "pedido",
+          "origen": "115",
+          "destino": "115",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "producto",
+          "origen": "276",
+          "destino": "276",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        }
+      ],
+      "relaciones": [
+        {
+          "relacion": "cliente.ID_empleado_rep_ventas -> empleado.ID_empleado",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "detalle_pedido.ID_pedido -> pedido.ID_pedido",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "detalle_pedido.ID_producto -> producto.ID_producto",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "empleado.ID_jefe -> empleado.ID_empleado",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "empleado.ID_oficina -> oficina.ID_oficina",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "pago.ID_cliente -> cliente.ID_cliente",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "pedido.ID_cliente -> cliente.ID_cliente",
+          "huerfanos": "0"
+        },
+        {
+          "relacion": "producto.Categoria -> categoria_producto.Id_Categoria",
+          "huerfanos": "0"
+        }
+      ]
+    }
+  ]
+}

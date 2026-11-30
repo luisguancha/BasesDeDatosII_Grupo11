@@ -1,0 +1,3871 @@
+{
+  "source_sha256": "cbdeaec19921d954f9014267408f0882b53a237e8bd26c6324e48747fff9ac54",
+  "sql_sha256": "7e1464307a3c641e83814a8d6a4b7a53c117466bee2e6da630a08db6f9d39fa2",
+  "counts": {
+    "oficina": 9,
+    "empleado": 31,
+    "categoria_producto": 5,
+    "cliente": 36,
+    "pedido": 115,
+    "producto": 276,
+    "detalle_pedido": 318,
+    "pago": 26
+  },
+  "metadata": {
+    "oficina": {
+      "columns": [
+        "ID_oficina",
+        "Descripcion",
+        "ciudad",
+        "pais",
+        "region",
+        "codigo_postal",
+        "telefono",
+        "linea_direccion1",
+        "linea_direccion2"
+      ],
+      "ddl": "CREATE TABLE `oficina` (\n  ID_oficina INT AUTO_INCREMENT, \n  Descripcion VARCHAR(10) NOT NULL,\n  ciudad VARCHAR(30) NOT NULL,\n  pais VARCHAR(50) NOT NULL,\n  region VARCHAR(50) DEFAULT NULL,\n  codigo_postal VARCHAR(10) NOT NULL,\n  telefono VARCHAR(20) NOT NULL,\n  linea_direccion1 VARCHAR(50) NOT NULL,\n  linea_direccion2 VARCHAR(50) DEFAULT NULL,\n  PRIMARY KEY (ID_oficina)\n\n) ENGINE=InnoDB;"
+    },
+    "empleado": {
+      "columns": [
+        "ID_empleado",
+        "nombre",
+        "apellido1",
+        "apellido2",
+        "extension",
+        "email",
+        "ID_oficina",
+        "ID_jefe",
+        "puesto"
+      ],
+      "ddl": "CREATE TABLE `empleado` (\n  ID_empleado INT AUTO_INCREMENT NOT NULL,\n  nombre VARCHAR(50) NOT NULL,\n  apellido1 VARCHAR(50) NOT NULL,\n  apellido2 VARCHAR(50) DEFAULT NULL,\n  extension VARCHAR(10) NOT NULL,\n  email VARCHAR(100) NOT NULL,\n  ID_oficina int NOT NULL,\n  ID_jefe INTEGER DEFAULT NULL,\n  puesto VARCHAR(50) DEFAULT NULL,\n  PRIMARY KEY (ID_empleado),\n  FOREIGN KEY (ID_oficina) REFERENCES oficina (ID_oficina),\n  FOREIGN KEY (ID_jefe) REFERENCES empleado (ID_empleado)\n\n) ENGINE=InnoDB;"
+    },
+    "Categoria_producto": {
+      "columns": [
+        "Id_Categoria",
+        "Desc_Categoria",
+        "descripcion_texto",
+        "descripcion_html",
+        "imagen"
+      ],
+      "ddl": "CREATE TABLE `Categoria_producto` (\n  Id_Categoria INT AUTO_INCREMENT,\n  Desc_Categoria VARCHAR(50) NOT NULL,\n  descripcion_texto TEXT,\n  descripcion_html TEXT,\n  imagen VARCHAR(256),\n  PRIMARY KEY (Id_Categoria)\n\n) ENGINE=InnoDB;"
+    },
+    "cliente": {
+      "columns": [
+        "ID_cliente",
+        "nombre_cliente",
+        "nombre_contacto",
+        "apellido_contacto",
+        "telefono",
+        "fax",
+        "linea_direccion1",
+        "linea_direccion2",
+        "ciudad",
+        "region",
+        "pais",
+        "codigo_postal",
+        "ID_empleado_rep_ventas",
+        "limite_credito"
+      ],
+      "ddl": "CREATE TABLE `cliente` (\n  ID_cliente INT AUTO_INCREMENT NOT NULL,\n  nombre_cliente VARCHAR(50) NOT NULL,\n  nombre_contacto VARCHAR(30) DEFAULT NULL,\n  apellido_contacto VARCHAR(30) DEFAULT NULL,\n  telefono VARCHAR(15) NOT NULL,\n  fax VARCHAR(15) NOT NULL,\n  linea_direccion1 VARCHAR(50) NOT NULL,\n  linea_direccion2 VARCHAR(50) DEFAULT NULL,\n  ciudad VARCHAR(50) NOT NULL,\n  region VARCHAR(50) DEFAULT NULL,\n  pais VARCHAR(50) DEFAULT NULL,\n  codigo_postal VARCHAR(10) DEFAULT NULL,\n  ID_empleado_rep_ventas INTEGER DEFAULT NULL,\n  limite_credito NUMERIC(15,2) DEFAULT NULL,\n  PRIMARY KEY (ID_cliente),\n  FOREIGN KEY (ID_empleado_rep_ventas) REFERENCES empleado (ID_empleado)\n\n) ENGINE=InnoDB;"
+    },
+    "pedido": {
+      "columns": [
+        "ID_pedido",
+        "fecha_pedido",
+        "fecha_esperada",
+        "fecha_entrega",
+        "estado",
+        "comentarios",
+        "ID_cliente"
+      ],
+      "ddl": "CREATE TABLE `pedido` (\n  ID_pedido INT AUTO_INCREMENT NOT NULL,\n  fecha_pedido date NOT NULL,\n  fecha_esperada date NOT NULL,\n  fecha_entrega date DEFAULT NULL,\n  estado VARCHAR(15) NOT NULL,\n  comentarios TEXT,\n  ID_cliente INTEGER NOT NULL,\n  PRIMARY KEY (ID_pedido),\n  FOREIGN KEY (ID_cliente) REFERENCES cliente (ID_cliente)\n\n) ENGINE=InnoDB;"
+    },
+    "producto": {
+      "columns": [
+        "ID_producto",
+        "nombre",
+        "Categoria",
+        "dimensiones",
+        "proveedor",
+        "descripcion",
+        "cantidad_en_stock",
+        "precio_venta",
+        "precio_proveedor"
+      ],
+      "ddl": "CREATE TABLE `producto` (\n  ID_producto VARCHAR(15) NOT NULL,\n  nombre VARCHAR(70) NOT NULL,\n  Categoria int NOT NULL,\n  dimensiones VARCHAR(25) NULL,\n  proveedor VARCHAR(50) DEFAULT NULL,\n  descripcion text NULL,\n  cantidad_en_stock SMALLINT NOT NULL,\n  precio_venta NUMERIC(15,2) NOT NULL,\n  precio_proveedor NUMERIC(15,2) DEFAULT NULL,\n  PRIMARY KEY (ID_producto),\n  FOREIGN KEY (Categoria) REFERENCES Categoria_producto (Id_Categoria)\n\n) ENGINE=InnoDB;"
+    },
+    "detalle_pedido": {
+      "columns": [
+        "ID_pedido",
+        "ID_producto",
+        "cantidad",
+        "precio_unidad",
+        "numero_linea"
+      ],
+      "ddl": "CREATE TABLE `detalle_pedido` (\n  ID_pedido INTEGER NOT NULL,\n  ID_producto VARCHAR(15) NOT NULL,\n  cantidad INTEGER NOT NULL,\n  precio_unidad NUMERIC(15,2) NOT NULL,\n  numero_linea SMALLINT NOT NULL,\n  PRIMARY KEY (ID_pedido, ID_producto),\n  FOREIGN KEY (ID_pedido) REFERENCES pedido (ID_pedido),\n  FOREIGN KEY (ID_producto) REFERENCES producto (ID_producto)\n\n) ENGINE=InnoDB;"
+    },
+    "pago": {
+      "columns": [
+        "ID_cliente",
+        "forma_pago",
+        "id_transaccion",
+        "fecha_pago",
+        "total"
+      ],
+      "ddl": "CREATE TABLE `pago` (\n  ID_cliente INTEGER NOT NULL,\n  forma_pago VARCHAR(40) NOT NULL,\n  id_transaccion VARCHAR(50) NOT NULL,\n  fecha_pago date NOT NULL,\n  total NUMERIC(15,2) NOT NULL,\n  PRIMARY KEY (ID_cliente, id_transaccion),\n  FOREIGN KEY (ID_cliente) REFERENCES cliente (ID_cliente)\n\n) ENGINE=InnoDB;"
+    }
+  },
+  "reference_url": "https://gist.github.com/josejuansanchez/c408725e848afd64dd9a20ab37fba8c9",
+  "not_teacher_forum_file": true,
+  "proof": {
+    "all_client_payloads_match_reference_in_ordinal_sequence": true,
+    "all_order_payloads_including_foreign_keys_match_reference_in_ordinal_sequence": true,
+    "all_details_match_reference_in_ordinal_sequence": true,
+    "all_payments_match_reference_in_ordinal_sequence": true,
+    "foreign_key_child_changes": 0,
+    "dates_quantities_prices_states_changes": 0
+  },
+  "category_changes": [
+    {
+      "product": "11679",
+      "old": "2",
+      "new": 2,
+      "kind": "cadena numérica a entero"
+    },
+    {
+      "product": "21636",
+      "old": "Herramientas",
+      "new": 2,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "22225",
+      "old": "Herramientas",
+      "new": 2,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "30310",
+      "old": "Herramientas",
+      "new": 2,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-001",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-002",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-003",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-004",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-005",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-006",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-007",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-008",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-009",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "AR-010",
+      "old": "Aromáticas",
+      "new": 3,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-1",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-10",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-100",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-101",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-102",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-103",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-104",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-105",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-106",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-107",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-108",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-11",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-12",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-13",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-14",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-15",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-16",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-17",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-18",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-19",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-2",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-20",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-21",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-22",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-23",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-24",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-25",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-26",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-27",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-28",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-29",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-3",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-30",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-31",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-32",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-33",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-34",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-35",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-36",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-37",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-38",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-39",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-4",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-40",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-41",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-42",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-43",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-44",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-45",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-46",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-47",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-48",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-49",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-5",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-50",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-51",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-52",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-53",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-54",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-55",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-56",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-57",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-58",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-59",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-6",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-60",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-61",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-62",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-63",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-64",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-65",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-66",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-67",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-68",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-69",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-7",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-70",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-71",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-72",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-73",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-74",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-75",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-76",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-77",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-78",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-79",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-8",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-80",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-81",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-82",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-83",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-84",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-85",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-86",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-87",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-88",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-89",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-9",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-90",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-91",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-92",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-93",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-94",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-95",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-96",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-97",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-98",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "FR-99",
+      "old": "Frutales",
+      "new": 4,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-001",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-100",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-101",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-102",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-103",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-104",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-105",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-106",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-107",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-108",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-109",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-110",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-111",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-112",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-113",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-114",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-115",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-116",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-117",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-118",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-119",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-120",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-121",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-122",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-123",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-124",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-125",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-126",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-127",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-128",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-129",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-130",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-131",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-132",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-133",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-134",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-135",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-136",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-137",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-138",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-139",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-140",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-141",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-142",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-143",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-144",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-145",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-146",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-147",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-148",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-149",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-150",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-151",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-152",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-153",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-154",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-155",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-156",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-157",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-158",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-159",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-160",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-161",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-162",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-163",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-164",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-165",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-166",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-167",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-168",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-169",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-170",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-171",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-172",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-173",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-174",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-175",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-176",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-177",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-178",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-179",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-180",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-181",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-182",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-183",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-184",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-185",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-186",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-187",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-188",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-189",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-190",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-191",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-192",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-193",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-194",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-195",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-196",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-197",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-198",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-199",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-200",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-201",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-202",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-203",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-204",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-205",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-206",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-207",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-208",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-209",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-210",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-211",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-212",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-213",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-214",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-215",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-216",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-217",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-218",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-219",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-220",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-221",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-222",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-223",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-224",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-225",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-226",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-227",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-228",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-229",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-230",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-231",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-232",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-233",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-234",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-235",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-236",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-237",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-238",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-239",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-240",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-241",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-242",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-243",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-244",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-245",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-246",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-247",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-248",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-249",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-250",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-251",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    },
+    {
+      "product": "OR-99",
+      "old": "Ornamentales",
+      "new": 5,
+      "kind": "nombre de categoría a llave numérica"
+    }
+  ],
+  "category_name_mapped_count": 275,
+  "category_numeric_string_count": 1,
+  "client_key_mapping": [
+    {
+      "source_ordinal": 1,
+      "original_key": 1
+    },
+    {
+      "source_ordinal": 2,
+      "original_key": 3
+    },
+    {
+      "source_ordinal": 3,
+      "original_key": 4
+    },
+    {
+      "source_ordinal": 4,
+      "original_key": 5
+    },
+    {
+      "source_ordinal": 5,
+      "original_key": 6
+    },
+    {
+      "source_ordinal": 6,
+      "original_key": 7
+    },
+    {
+      "source_ordinal": 7,
+      "original_key": 8
+    },
+    {
+      "source_ordinal": 8,
+      "original_key": 9
+    },
+    {
+      "source_ordinal": 9,
+      "original_key": 10
+    },
+    {
+      "source_ordinal": 10,
+      "original_key": 11
+    },
+    {
+      "source_ordinal": 11,
+      "original_key": 12
+    },
+    {
+      "source_ordinal": 12,
+      "original_key": 13
+    },
+    {
+      "source_ordinal": 13,
+      "original_key": 14
+    },
+    {
+      "source_ordinal": 14,
+      "original_key": 15
+    },
+    {
+      "source_ordinal": 15,
+      "original_key": 16
+    },
+    {
+      "source_ordinal": 16,
+      "original_key": 17
+    },
+    {
+      "source_ordinal": 17,
+      "original_key": 18
+    },
+    {
+      "source_ordinal": 18,
+      "original_key": 19
+    },
+    {
+      "source_ordinal": 19,
+      "original_key": 20
+    },
+    {
+      "source_ordinal": 20,
+      "original_key": 21
+    },
+    {
+      "source_ordinal": 21,
+      "original_key": 22
+    },
+    {
+      "source_ordinal": 22,
+      "original_key": 23
+    },
+    {
+      "source_ordinal": 23,
+      "original_key": 24
+    },
+    {
+      "source_ordinal": 24,
+      "original_key": 25
+    },
+    {
+      "source_ordinal": 25,
+      "original_key": 26
+    },
+    {
+      "source_ordinal": 26,
+      "original_key": 27
+    },
+    {
+      "source_ordinal": 27,
+      "original_key": 28
+    },
+    {
+      "source_ordinal": 28,
+      "original_key": 29
+    },
+    {
+      "source_ordinal": 29,
+      "original_key": 30
+    },
+    {
+      "source_ordinal": 30,
+      "original_key": 31
+    },
+    {
+      "source_ordinal": 31,
+      "original_key": 32
+    },
+    {
+      "source_ordinal": 32,
+      "original_key": 33
+    },
+    {
+      "source_ordinal": 33,
+      "original_key": 35
+    },
+    {
+      "source_ordinal": 34,
+      "original_key": 36
+    },
+    {
+      "source_ordinal": 35,
+      "original_key": 37
+    },
+    {
+      "source_ordinal": 36,
+      "original_key": 38
+    }
+  ],
+  "order_key_mapping": [
+    {
+      "source_ordinal": 1,
+      "original_key": 1
+    },
+    {
+      "source_ordinal": 2,
+      "original_key": 2
+    },
+    {
+      "source_ordinal": 3,
+      "original_key": 3
+    },
+    {
+      "source_ordinal": 4,
+      "original_key": 4
+    },
+    {
+      "source_ordinal": 5,
+      "original_key": 8
+    },
+    {
+      "source_ordinal": 6,
+      "original_key": 9
+    },
+    {
+      "source_ordinal": 7,
+      "original_key": 10
+    },
+    {
+      "source_ordinal": 8,
+      "original_key": 11
+    },
+    {
+      "source_ordinal": 9,
+      "original_key": 12
+    },
+    {
+      "source_ordinal": 10,
+      "original_key": 13
+    },
+    {
+      "source_ordinal": 11,
+      "original_key": 14
+    },
+    {
+      "source_ordinal": 12,
+      "original_key": 15
+    },
+    {
+      "source_ordinal": 13,
+      "original_key": 16
+    },
+    {
+      "source_ordinal": 14,
+      "original_key": 17
+    },
+    {
+      "source_ordinal": 15,
+      "original_key": 18
+    },
+    {
+      "source_ordinal": 16,
+      "original_key": 19
+    },
+    {
+      "source_ordinal": 17,
+      "original_key": 20
+    },
+    {
+      "source_ordinal": 18,
+      "original_key": 21
+    },
+    {
+      "source_ordinal": 19,
+      "original_key": 22
+    },
+    {
+      "source_ordinal": 20,
+      "original_key": 23
+    },
+    {
+      "source_ordinal": 21,
+      "original_key": 24
+    },
+    {
+      "source_ordinal": 22,
+      "original_key": 25
+    },
+    {
+      "source_ordinal": 23,
+      "original_key": 26
+    },
+    {
+      "source_ordinal": 24,
+      "original_key": 27
+    },
+    {
+      "source_ordinal": 25,
+      "original_key": 28
+    },
+    {
+      "source_ordinal": 26,
+      "original_key": 29
+    },
+    {
+      "source_ordinal": 27,
+      "original_key": 30
+    },
+    {
+      "source_ordinal": 28,
+      "original_key": 31
+    },
+    {
+      "source_ordinal": 29,
+      "original_key": 32
+    },
+    {
+      "source_ordinal": 30,
+      "original_key": 33
+    },
+    {
+      "source_ordinal": 31,
+      "original_key": 34
+    },
+    {
+      "source_ordinal": 32,
+      "original_key": 35
+    },
+    {
+      "source_ordinal": 33,
+      "original_key": 36
+    },
+    {
+      "source_ordinal": 34,
+      "original_key": 37
+    },
+    {
+      "source_ordinal": 35,
+      "original_key": 38
+    },
+    {
+      "source_ordinal": 36,
+      "original_key": 39
+    },
+    {
+      "source_ordinal": 37,
+      "original_key": 40
+    },
+    {
+      "source_ordinal": 38,
+      "original_key": 41
+    },
+    {
+      "source_ordinal": 39,
+      "original_key": 42
+    },
+    {
+      "source_ordinal": 40,
+      "original_key": 43
+    },
+    {
+      "source_ordinal": 41,
+      "original_key": 44
+    },
+    {
+      "source_ordinal": 42,
+      "original_key": 45
+    },
+    {
+      "source_ordinal": 43,
+      "original_key": 46
+    },
+    {
+      "source_ordinal": 44,
+      "original_key": 47
+    },
+    {
+      "source_ordinal": 45,
+      "original_key": 48
+    },
+    {
+      "source_ordinal": 46,
+      "original_key": 49
+    },
+    {
+      "source_ordinal": 47,
+      "original_key": 50
+    },
+    {
+      "source_ordinal": 48,
+      "original_key": 51
+    },
+    {
+      "source_ordinal": 49,
+      "original_key": 52
+    },
+    {
+      "source_ordinal": 50,
+      "original_key": 53
+    },
+    {
+      "source_ordinal": 51,
+      "original_key": 54
+    },
+    {
+      "source_ordinal": 52,
+      "original_key": 55
+    },
+    {
+      "source_ordinal": 53,
+      "original_key": 56
+    },
+    {
+      "source_ordinal": 54,
+      "original_key": 57
+    },
+    {
+      "source_ordinal": 55,
+      "original_key": 58
+    },
+    {
+      "source_ordinal": 56,
+      "original_key": 59
+    },
+    {
+      "source_ordinal": 57,
+      "original_key": 60
+    },
+    {
+      "source_ordinal": 58,
+      "original_key": 61
+    },
+    {
+      "source_ordinal": 59,
+      "original_key": 62
+    },
+    {
+      "source_ordinal": 60,
+      "original_key": 63
+    },
+    {
+      "source_ordinal": 61,
+      "original_key": 64
+    },
+    {
+      "source_ordinal": 62,
+      "original_key": 65
+    },
+    {
+      "source_ordinal": 63,
+      "original_key": 66
+    },
+    {
+      "source_ordinal": 64,
+      "original_key": 67
+    },
+    {
+      "source_ordinal": 65,
+      "original_key": 68
+    },
+    {
+      "source_ordinal": 66,
+      "original_key": 74
+    },
+    {
+      "source_ordinal": 67,
+      "original_key": 75
+    },
+    {
+      "source_ordinal": 68,
+      "original_key": 76
+    },
+    {
+      "source_ordinal": 69,
+      "original_key": 77
+    },
+    {
+      "source_ordinal": 70,
+      "original_key": 78
+    },
+    {
+      "source_ordinal": 71,
+      "original_key": 79
+    },
+    {
+      "source_ordinal": 72,
+      "original_key": 80
+    },
+    {
+      "source_ordinal": 73,
+      "original_key": 81
+    },
+    {
+      "source_ordinal": 74,
+      "original_key": 82
+    },
+    {
+      "source_ordinal": 75,
+      "original_key": 83
+    },
+    {
+      "source_ordinal": 76,
+      "original_key": 89
+    },
+    {
+      "source_ordinal": 77,
+      "original_key": 90
+    },
+    {
+      "source_ordinal": 78,
+      "original_key": 91
+    },
+    {
+      "source_ordinal": 79,
+      "original_key": 92
+    },
+    {
+      "source_ordinal": 80,
+      "original_key": 93
+    },
+    {
+      "source_ordinal": 81,
+      "original_key": 94
+    },
+    {
+      "source_ordinal": 82,
+      "original_key": 95
+    },
+    {
+      "source_ordinal": 83,
+      "original_key": 96
+    },
+    {
+      "source_ordinal": 84,
+      "original_key": 97
+    },
+    {
+      "source_ordinal": 85,
+      "original_key": 98
+    },
+    {
+      "source_ordinal": 86,
+      "original_key": 99
+    },
+    {
+      "source_ordinal": 87,
+      "original_key": 100
+    },
+    {
+      "source_ordinal": 88,
+      "original_key": 101
+    },
+    {
+      "source_ordinal": 89,
+      "original_key": 102
+    },
+    {
+      "source_ordinal": 90,
+      "original_key": 103
+    },
+    {
+      "source_ordinal": 91,
+      "original_key": 104
+    },
+    {
+      "source_ordinal": 92,
+      "original_key": 105
+    },
+    {
+      "source_ordinal": 93,
+      "original_key": 106
+    },
+    {
+      "source_ordinal": 94,
+      "original_key": 107
+    },
+    {
+      "source_ordinal": 95,
+      "original_key": 108
+    },
+    {
+      "source_ordinal": 96,
+      "original_key": 109
+    },
+    {
+      "source_ordinal": 97,
+      "original_key": 110
+    },
+    {
+      "source_ordinal": 98,
+      "original_key": 111
+    },
+    {
+      "source_ordinal": 99,
+      "original_key": 112
+    },
+    {
+      "source_ordinal": 100,
+      "original_key": 113
+    },
+    {
+      "source_ordinal": 101,
+      "original_key": 114
+    },
+    {
+      "source_ordinal": 102,
+      "original_key": 115
+    },
+    {
+      "source_ordinal": 103,
+      "original_key": 116
+    },
+    {
+      "source_ordinal": 104,
+      "original_key": 117
+    },
+    {
+      "source_ordinal": 105,
+      "original_key": 118
+    },
+    {
+      "source_ordinal": 106,
+      "original_key": 119
+    },
+    {
+      "source_ordinal": 107,
+      "original_key": 120
+    },
+    {
+      "source_ordinal": 108,
+      "original_key": 121
+    },
+    {
+      "source_ordinal": 109,
+      "original_key": 122
+    },
+    {
+      "source_ordinal": 110,
+      "original_key": 123
+    },
+    {
+      "source_ordinal": 111,
+      "original_key": 124
+    },
+    {
+      "source_ordinal": 112,
+      "original_key": 125
+    },
+    {
+      "source_ordinal": 113,
+      "original_key": 126
+    },
+    {
+      "source_ordinal": 114,
+      "original_key": 127
+    },
+    {
+      "source_ordinal": 115,
+      "original_key": 128
+    }
+  ],
+  "encoding_method": "Una pasada estricta: cada carácter Latin1 se revierte a su byte; caracteres ampliados Windows1252 se revierten con cp1252; el conjunto se decodifica UTF8 sin reemplazos ni pérdidas.",
+  "encoding_cells_changed": 209,
+  "encoding_changes": [
+    {
+      "table": "oficina",
+      "row": 1,
+      "source_column_ordinal": 2,
+      "before_prefix": "EspaÃ±a",
+      "after_prefix": "España"
+    },
+    {
+      "table": "oficina",
+      "row": 4,
+      "source_column_ordinal": 2,
+      "before_prefix": "EspaÃ±a",
+      "after_prefix": "España"
+    },
+    {
+      "table": "oficina",
+      "row": 8,
+      "source_column_ordinal": 2,
+      "before_prefix": "EspaÃ±a",
+      "after_prefix": "España"
+    },
+    {
+      "table": "oficina",
+      "row": 8,
+      "source_column_ordinal": 7,
+      "before_prefix": "5Âº piso (exterior)",
+      "after_prefix": "5º piso (exterior)"
+    },
+    {
+      "table": "oficina",
+      "row": 9,
+      "source_column_ordinal": 2,
+      "before_prefix": "JapÃ³n",
+      "after_prefix": "Japón"
+    },
+    {
+      "table": "empleado",
+      "row": 1,
+      "source_column_ordinal": 1,
+      "before_prefix": "MagaÃ±a",
+      "after_prefix": "Magaña"
+    },
+    {
+      "table": "empleado",
+      "row": 2,
+      "source_column_ordinal": 1,
+      "before_prefix": "LÃ³pez",
+      "after_prefix": "López"
+    },
+    {
+      "table": "empleado",
+      "row": 4,
+      "source_column_ordinal": 1,
+      "before_prefix": "SolÃ­s",
+      "after_prefix": "Solís"
+    },
+    {
+      "table": "empleado",
+      "row": 8,
+      "source_column_ordinal": 1,
+      "before_prefix": "LÃ³pez",
+      "after_prefix": "López"
+    },
+    {
+      "table": "empleado",
+      "row": 9,
+      "source_column_ordinal": 2,
+      "before_prefix": "MartÃ­n",
+      "after_prefix": "Martín"
+    },
+    {
+      "table": "empleado",
+      "row": 11,
+      "source_column_ordinal": 1,
+      "before_prefix": "MagaÃ±a",
+      "after_prefix": "Magaña"
+    },
+    {
+      "table": "empleado",
+      "row": 12,
+      "source_column_ordinal": 0,
+      "before_prefix": "JosÃ© Manuel",
+      "after_prefix": "José Manuel"
+    },
+    {
+      "table": "categoria_producto",
+      "row": 2,
+      "source_column_ordinal": 1,
+      "before_prefix": "Herramientas para todo tipo de acciÃ³n",
+      "after_prefix": "Herramientas para todo tipo de acción"
+    },
+    {
+      "table": "categoria_producto",
+      "row": 3,
+      "source_column_ordinal": 0,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "categoria_producto",
+      "row": 3,
+      "source_column_ordinal": 1,
+      "before_prefix": "Plantas aromÃ¡ticas",
+      "after_prefix": "Plantas aromáticas"
+    },
+    {
+      "table": "categoria_producto",
+      "row": 4,
+      "source_column_ordinal": 1,
+      "before_prefix": "Ãrboles pequeÃ±os de producciÃ³n frutal",
+      "after_prefix": "Árboles pequeños de producción frutal"
+    },
+    {
+      "table": "categoria_producto",
+      "row": 5,
+      "source_column_ordinal": 1,
+      "before_prefix": "Plantas vistosas para la decoraciÃ³n del jardÃ­n",
+      "after_prefix": "Plantas vistosas para la decoración del jardín"
+    },
+    {
+      "table": "cliente",
+      "row": 3,
+      "source_column_ordinal": 5,
+      "before_prefix": "Oaks Avenue nÂº22",
+      "after_prefix": "Oaks Avenue nº22"
+    },
+    {
+      "table": "cliente",
+      "row": 4,
+      "source_column_ordinal": 5,
+      "before_prefix": "Null Street nÂº69",
+      "after_prefix": "Null Street nº69"
+    },
+    {
+      "table": "cliente",
+      "row": 10,
+      "source_column_ordinal": 0,
+      "before_prefix": "MadrileÃ±a de riegos",
+      "after_prefix": "Madrileña de riegos"
+    },
+    {
+      "table": "cliente",
+      "row": 10,
+      "source_column_ordinal": 2,
+      "before_prefix": "TacaÃ±o",
+      "after_prefix": "Tacaño"
+    },
+    {
+      "table": "cliente",
+      "row": 10,
+      "source_column_ordinal": 5,
+      "before_prefix": "C/LagaÃ±as",
+      "after_prefix": "C/Lagañas"
+    },
+    {
+      "table": "cliente",
+      "row": 12,
+      "source_column_ordinal": 6,
+      "before_prefix": "C/Princesas 2 1ÂºB",
+      "after_prefix": "C/Princesas 2 1ºB"
+    },
+    {
+      "table": "cliente",
+      "row": 14,
+      "source_column_ordinal": 5,
+      "before_prefix": "C/ OÃ±a 34",
+      "after_prefix": "C/ Oña 34"
+    },
+    {
+      "table": "cliente",
+      "row": 17,
+      "source_column_ordinal": 5,
+      "before_prefix": "Plaza MagallÃ³n 15",
+      "after_prefix": "Plaza Magallón 15"
+    },
+    {
+      "table": "cliente",
+      "row": 19,
+      "source_column_ordinal": 8,
+      "before_prefix": "CataluÃ±a",
+      "after_prefix": "Cataluña"
+    },
+    {
+      "table": "cliente",
+      "row": 21,
+      "source_column_ordinal": 8,
+      "before_prefix": "CataluÃ±a",
+      "after_prefix": "Cataluña"
+    },
+    {
+      "table": "cliente",
+      "row": 24,
+      "source_column_ordinal": 2,
+      "before_prefix": "MuÃ±oz Mena",
+      "after_prefix": "Muñoz Mena"
+    },
+    {
+      "table": "cliente",
+      "row": 25,
+      "source_column_ordinal": 1,
+      "before_prefix": "Eva MarÃ­a",
+      "after_prefix": "Eva María"
+    },
+    {
+      "table": "cliente",
+      "row": 25,
+      "source_column_ordinal": 2,
+      "before_prefix": "SÃ¡nchez",
+      "after_prefix": "Sánchez"
+    },
+    {
+      "table": "cliente",
+      "row": 25,
+      "source_column_ordinal": 5,
+      "before_prefix": "PolÃ­gono Industrial Maspalomas, NÂº52",
+      "after_prefix": "Polígono Industrial Maspalomas, Nº52"
+    },
+    {
+      "table": "cliente",
+      "row": 25,
+      "source_column_ordinal": 6,
+      "before_prefix": "MÃ³stoles",
+      "after_prefix": "Móstoles"
+    },
+    {
+      "table": "cliente",
+      "row": 26,
+      "source_column_ordinal": 0,
+      "before_prefix": "JardinerÃ­as MatÃ­as SL",
+      "after_prefix": "Jardinerías Matías SL"
+    },
+    {
+      "table": "cliente",
+      "row": 26,
+      "source_column_ordinal": 1,
+      "before_prefix": "MatÃ­as",
+      "after_prefix": "Matías"
+    },
+    {
+      "table": "cliente",
+      "row": 26,
+      "source_column_ordinal": 2,
+      "before_prefix": "San MartÃ­n",
+      "after_prefix": "San Martín"
+    },
+    {
+      "table": "cliente",
+      "row": 26,
+      "source_column_ordinal": 5,
+      "before_prefix": "C/Francisco Arce, NÂº44",
+      "after_prefix": "C/Francisco Arce, Nº44"
+    },
+    {
+      "table": "cliente",
+      "row": 31,
+      "source_column_ordinal": 1,
+      "before_prefix": "FraÃƒÂ§ois",
+      "after_prefix": "FraÃ§ois"
+    },
+    {
+      "table": "cliente",
+      "row": 31,
+      "source_column_ordinal": 5,
+      "before_prefix": "6 place d Alleray 15ÃƒÂ¨me",
+      "after_prefix": "6 place d Alleray 15Ã¨me"
+    },
+    {
+      "table": "cliente",
+      "row": 32,
+      "source_column_ordinal": 0,
+      "before_prefix": "MusÃ©e du Louvre",
+      "after_prefix": "Musée du Louvre"
+    },
+    {
+      "table": "cliente",
+      "row": 34,
+      "source_column_ordinal": 5,
+      "before_prefix": "Avenida EspaÃ±a",
+      "after_prefix": "Avenida España"
+    },
+    {
+      "table": "pedido",
+      "row": 26,
+      "source_column_ordinal": 4,
+      "before_prefix": "El cliente no estÃ¡ conforme con el pedido",
+      "after_prefix": "El cliente no está conforme con el pedido"
+    },
+    {
+      "table": "pedido",
+      "row": 45,
+      "source_column_ordinal": 4,
+      "before_prefix": "SegÃºn el Cliente, el pedido llegÃ³ defectuoso",
+      "after_prefix": "Según el Cliente, el pedido llegó defectuoso"
+    },
+    {
+      "table": "pedido",
+      "row": 46,
+      "source_column_ordinal": 4,
+      "before_prefix": "El pedido llegÃ³ 1 dÃ­a tarde, pero no hubo queja por p",
+      "after_prefix": "El pedido llegó 1 día tarde, pero no hubo queja por par"
+    },
+    {
+      "table": "pedido",
+      "row": 47,
+      "source_column_ordinal": 4,
+      "before_prefix": "Al parecer, el pedido se ha extraviado a la altura de S",
+      "after_prefix": "Al parecer, el pedido se ha extraviado a la altura de S"
+    },
+    {
+      "table": "pedido",
+      "row": 48,
+      "source_column_ordinal": 4,
+      "before_prefix": "Todo se entregÃ³ a tiempo y en perfecto estado, a pesar",
+      "after_prefix": "Todo se entregó a tiempo y en perfecto estado, a pesar "
+    },
+    {
+      "table": "pedido",
+      "row": 49,
+      "source_column_ordinal": 4,
+      "before_prefix": "El transportista ha llamado a Eva MarÃ­a para indicarle",
+      "after_prefix": "El transportista ha llamado a Eva María para indicarle "
+    },
+    {
+      "table": "pedido",
+      "row": 72,
+      "source_column_ordinal": 4,
+      "before_prefix": "No terminÃ³ el pago",
+      "after_prefix": "No terminó el pago"
+    },
+    {
+      "table": "pedido",
+      "row": 77,
+      "source_column_ordinal": 4,
+      "before_prefix": "Debido a la nevada caÃ­da en la sierra, el pedido no po",
+      "after_prefix": "Debido a la nevada caída en la sierra, el pedido no pod"
+    },
+    {
+      "table": "pedido",
+      "row": 78,
+      "source_column_ordinal": 4,
+      "before_prefix": "Todo se entregÃ³ a su debido tiempo, incluso con un dÃ­",
+      "after_prefix": "Todo se entregó a su debido tiempo, incluso con un día "
+    },
+    {
+      "table": "pedido",
+      "row": 79,
+      "source_column_ordinal": 4,
+      "before_prefix": "El pedido se entregÃ³ tarde debido a la festividad cele",
+      "after_prefix": "El pedido se entregó tarde debido a la festividad celeb"
+    },
+    {
+      "table": "pedido",
+      "row": 80,
+      "source_column_ordinal": 4,
+      "before_prefix": "El pedido se entregÃ³ antes de lo esperado.",
+      "after_prefix": "El pedido se entregó antes de lo esperado."
+    },
+    {
+      "table": "pedido",
+      "row": 81,
+      "source_column_ordinal": 4,
+      "before_prefix": "El pedido estÃ¡ en camino.",
+      "after_prefix": "El pedido está en camino."
+    },
+    {
+      "table": "pedido",
+      "row": 101,
+      "source_column_ordinal": 4,
+      "before_prefix": "El envio llego dos dias mÃ¡s tarde debido al mal tiempo",
+      "after_prefix": "El envio llego dos dias más tarde debido al mal tiempo"
+    },
+    {
+      "table": "producto",
+      "row": 1,
+      "source_column_ordinal": 5,
+      "before_prefix": "Gracias a la poda se consigue manipular un poco la natu",
+      "after_prefix": "Gracias a la poda se consigue manipular un poco la natu"
+    },
+    {
+      "table": "producto",
+      "row": 2,
+      "source_column_ordinal": 5,
+      "before_prefix": "Palas de acero con cresta de corte en la punta para cor",
+      "after_prefix": "Palas de acero con cresta de corte en la punta para cor"
+    },
+    {
+      "table": "producto",
+      "row": 3,
+      "source_column_ordinal": 1,
+      "before_prefix": "Rastrillo de JardÃ­n",
+      "after_prefix": "Rastrillo de Jardín"
+    },
+    {
+      "table": "producto",
+      "row": 3,
+      "source_column_ordinal": 5,
+      "before_prefix": "Fabuloso rastillo que le ayudarÃ¡ a eliminar piedras, h",
+      "after_prefix": "Fabuloso rastillo que le ayudará a eliminar piedras, ho"
+    },
+    {
+      "table": "producto",
+      "row": 4,
+      "source_column_ordinal": 1,
+      "before_prefix": "AzadÃ³n",
+      "after_prefix": "Azadón"
+    },
+    {
+      "table": "producto",
+      "row": 4,
+      "source_column_ordinal": 5,
+      "before_prefix": "Longitud:24cm. Herramienta fabricada en acero y pintura",
+      "after_prefix": "Longitud:24cm. Herramienta fabricada en acero y pintura"
+    },
+    {
+      "table": "producto",
+      "row": 5,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 5,
+      "source_column_ordinal": 5,
+      "before_prefix": "Planta aromÃ¡tica que fresca se utiliza para condimenta",
+      "after_prefix": "Planta aromática que fresca se utiliza para condimentar"
+    },
+    {
+      "table": "producto",
+      "row": 6,
+      "source_column_ordinal": 1,
+      "before_prefix": "LavÃ¡ndula Dentata",
+      "after_prefix": "Lavándula Dentata"
+    },
+    {
+      "table": "producto",
+      "row": 6,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 6,
+      "source_column_ordinal": 5,
+      "before_prefix": "Espliego de jardÃ­n, Alhucema rizada, Alhucema dentada,",
+      "after_prefix": "Espliego de jardín, Alhucema rizada, Alhucema dentada, "
+    },
+    {
+      "table": "producto",
+      "row": 7,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 7,
+      "source_column_ordinal": 5,
+      "before_prefix": "Origanum majorana. No hay que confundirlo con el orÃ©ga",
+      "after_prefix": "Origanum majorana. No hay que confundirlo con el orégan"
+    },
+    {
+      "table": "producto",
+      "row": 8,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 8,
+      "source_column_ordinal": 5,
+      "before_prefix": "Es una planta perenne (dura varios aÃ±os) conocida por ",
+      "after_prefix": "Es una planta perenne (dura varios años) conocida por e"
+    },
+    {
+      "table": "producto",
+      "row": 9,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 9,
+      "source_column_ordinal": 5,
+      "before_prefix": "Â¿QuiÃ©n no conoce la Hierbabuena? Se trata de una plan",
+      "after_prefix": "¿Quién no conoce la Hierbabuena? Se trata de una planti"
+    },
+    {
+      "table": "producto",
+      "row": 10,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 10,
+      "source_column_ordinal": 5,
+      "before_prefix": "Nombre cientÃ­fico o latino: Petroselinum hortense, Pet",
+      "after_prefix": "Nombre científico o latino: Petroselinum hortense, Petr"
+    },
+    {
+      "table": "producto",
+      "row": 11,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 11,
+      "source_column_ordinal": 5,
+      "before_prefix": "La Salvia es un pequeÃ±o arbusto que llega hasta el met",
+      "after_prefix": "La Salvia es un pequeño arbusto que llega hasta el metr"
+    },
+    {
+      "table": "producto",
+      "row": 12,
+      "source_column_ordinal": 1,
+      "before_prefix": "Thymus Citriodra (Tomillo limÃ³n)",
+      "after_prefix": "Thymus Citriodra (Tomillo limón)"
+    },
+    {
+      "table": "producto",
+      "row": 12,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 12,
+      "source_column_ordinal": 5,
+      "before_prefix": "Nombre comÃºn o vulgar: Tomillo, Tremoncillo Familia: L",
+      "after_prefix": "Nombre común o vulgar: Tomillo, Tremoncillo Familia: La"
+    },
+    {
+      "table": "producto",
+      "row": 13,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 13,
+      "source_column_ordinal": 5,
+      "before_prefix": "Nombre comÃºn o vulgar: Tomillo, Tremoncillo Familia: L",
+      "after_prefix": "Nombre común o vulgar: Tomillo, Tremoncillo Familia: La"
+    },
+    {
+      "table": "producto",
+      "row": 14,
+      "source_column_ordinal": 2,
+      "before_prefix": "AromÃ¡ticas",
+      "after_prefix": "Aromáticas"
+    },
+    {
+      "table": "producto",
+      "row": 15,
+      "source_column_ordinal": 1,
+      "before_prefix": "Expositor CÃ­tricos Mix",
+      "after_prefix": "Expositor Cítricos Mix"
+    },
+    {
+      "table": "producto",
+      "row": 16,
+      "source_column_ordinal": 1,
+      "before_prefix": "Limonero 2 aÃ±os injerto",
+      "after_prefix": "Limonero 2 años injerto"
+    },
+    {
+      "table": "producto",
+      "row": 16,
+      "source_column_ordinal": 5,
+      "before_prefix": "El limonero, pertenece al grupo de los cÃ­tricos, tenie",
+      "after_prefix": "El limonero, pertenece al grupo de los cítricos, tenien"
+    },
+    {
+      "table": "producto",
+      "row": 17,
+      "source_column_ordinal": 5,
+      "before_prefix": "Se trata de un Ã¡rbol derivado por mutaciÃ³n de los mel",
+      "after_prefix": "Se trata de un árbol derivado por mutación de los meloc"
+    },
+    {
+      "table": "producto",
+      "row": 19,
+      "source_column_ordinal": 5,
+      "before_prefix": "Existen dos hipÃ³tesis sobre el origen del olivo, una q",
+      "after_prefix": "Existen dos hipótesis sobre el origen del olivo, una qu"
+    },
+    {
+      "table": "producto",
+      "row": 20,
+      "source_column_ordinal": 5,
+      "before_prefix": "Existen dos hipÃ³tesis sobre el origen del olivo, una q",
+      "after_prefix": "Existen dos hipótesis sobre el origen del olivo, una qu"
+    },
+    {
+      "table": "producto",
+      "row": 21,
+      "source_column_ordinal": 5,
+      "before_prefix": "Existen dos hipÃ³tesis sobre el origen del olivo, una q",
+      "after_prefix": "Existen dos hipótesis sobre el origen del olivo, una qu"
+    },
+    {
+      "table": "producto",
+      "row": 22,
+      "source_column_ordinal": 5,
+      "before_prefix": "Existen dos hipÃ³tesis sobre el origen del olivo, una q",
+      "after_prefix": "Existen dos hipótesis sobre el origen del olivo, una qu"
+    },
+    {
+      "table": "producto",
+      "row": 23,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol piramidal, redondeado en su juventud, luego oval",
+      "after_prefix": "Árbol piramidal, redondeado en su juventud, luego oval,"
+    },
+    {
+      "table": "producto",
+      "row": 24,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol piramidal, redondeado en su juventud, luego oval",
+      "after_prefix": "Árbol piramidal, redondeado en su juventud, luego oval,"
+    },
+    {
+      "table": "producto",
+      "row": 25,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol piramidal, redondeado en su juventud, luego oval",
+      "after_prefix": "Árbol piramidal, redondeado en su juventud, luego oval,"
+    },
+    {
+      "table": "producto",
+      "row": 26,
+      "source_column_ordinal": 5,
+      "before_prefix": "El limonero, pertenece al grupo de los cÃ­tricos, tenie",
+      "after_prefix": "El limonero, pertenece al grupo de los cítricos, tenien"
+    },
+    {
+      "table": "producto",
+      "row": 27,
+      "source_column_ordinal": 5,
+      "before_prefix": "su nombre cientÃ­fico se origina en honor a un hoticult",
+      "after_prefix": "su nombre científico se origina en honor a un hoticulto"
+    },
+    {
+      "table": "producto",
+      "row": 28,
+      "source_column_ordinal": 5,
+      "before_prefix": "su nombre cientÃ­fico se origina en honor a un hoticult",
+      "after_prefix": "su nombre científico se origina en honor a un hoticulto"
+    },
+    {
+      "table": "producto",
+      "row": 29,
+      "source_column_ordinal": 5,
+      "before_prefix": "Se trata de un pequeÃ±o arbolito de copa densa, con ten",
+      "after_prefix": "Se trata de un pequeño arbolito de copa densa, con tend"
+    },
+    {
+      "table": "producto",
+      "row": 30,
+      "source_column_ordinal": 5,
+      "before_prefix": "Se trata de un pequeÃ±o arbolito de copa densa, con ten",
+      "after_prefix": "Se trata de un pequeño arbolito de copa densa, con tend"
+    },
+    {
+      "table": "producto",
+      "row": 31,
+      "source_column_ordinal": 5,
+      "before_prefix": "Se trata de un pequeÃ±o arbolito de copa densa, con ten",
+      "after_prefix": "Se trata de un pequeño arbolito de copa densa, con tend"
+    },
+    {
+      "table": "producto",
+      "row": 32,
+      "source_column_ordinal": 1,
+      "before_prefix": "Rosal bajo 1Ã‚Âª -En maceta-inicio brotaciÃ³n",
+      "after_prefix": "Rosal bajo 1Âª -En maceta-inicio brotación"
+    },
+    {
+      "table": "producto",
+      "row": 35,
+      "source_column_ordinal": 1,
+      "before_prefix": "Naranjo -PlantÃ³n joven 1 aÃ±o injerto",
+      "after_prefix": "Naranjo -Plantón joven 1 año injerto"
+    },
+    {
+      "table": "producto",
+      "row": 35,
+      "source_column_ordinal": 5,
+      "before_prefix": "El naranjo es un Ã¡rbol pequeÃ±o, que no supera los 3-5",
+      "after_prefix": "El naranjo es un árbol pequeño, que no supera los 3-5 m"
+    },
+    {
+      "table": "producto",
+      "row": 40,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 41,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 42,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 43,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 44,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 45,
+      "source_column_ordinal": 1,
+      "before_prefix": "Cerezo NapoleÃ³n",
+      "after_prefix": "Cerezo Napoleón"
+    },
+    {
+      "table": "producto",
+      "row": 45,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 46,
+      "source_column_ordinal": 1,
+      "before_prefix": "Naranjo 2 aÃ±os injerto",
+      "after_prefix": "Naranjo 2 años injerto"
+    },
+    {
+      "table": "producto",
+      "row": 46,
+      "source_column_ordinal": 5,
+      "before_prefix": "El naranjo es un Ã¡rbol pequeÃ±o, que no supera los 3-5",
+      "after_prefix": "El naranjo es un árbol pequeño, que no supera los 3-5 m"
+    },
+    {
+      "table": "producto",
+      "row": 47,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 48,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 49,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 50,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 51,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 52,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 53,
+      "source_column_ordinal": 5,
+      "before_prefix": "pequeÃ±o Ã¡rbol caducifolio, a veces con porte arbustiv",
+      "after_prefix": "pequeño árbol caducifolio, a veces con porte arbustivo,"
+    },
+    {
+      "table": "producto",
+      "row": 54,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 55,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 56,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 57,
+      "source_column_ordinal": 5,
+      "before_prefix": "El naranjo es un Ã¡rbol pequeÃ±o, que no supera los 3-5",
+      "after_prefix": "El naranjo es un árbol pequeño, que no supera los 3-5 m"
+    },
+    {
+      "table": "producto",
+      "row": 58,
+      "source_column_ordinal": 5,
+      "before_prefix": "alcanza como mÃ¡ximo 10 m. de altura y tiene una copa g",
+      "after_prefix": "alcanza como máximo 10 m. de altura y tiene una copa gl"
+    },
+    {
+      "table": "producto",
+      "row": 59,
+      "source_column_ordinal": 5,
+      "before_prefix": "alcanza como mÃ¡ximo 10 m. de altura y tiene una copa g",
+      "after_prefix": "alcanza como máximo 10 m. de altura y tiene una copa gl"
+    },
+    {
+      "table": "producto",
+      "row": 60,
+      "source_column_ordinal": 5,
+      "before_prefix": "alcanza como mÃ¡ximo 10 m. de altura y tiene una copa g",
+      "after_prefix": "alcanza como máximo 10 m. de altura y tiene una copa gl"
+    },
+    {
+      "table": "producto",
+      "row": 62,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 63,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 64,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 65,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 66,
+      "source_column_ordinal": 1,
+      "before_prefix": "Nogal ComÃºn",
+      "after_prefix": "Nogal Común"
+    },
+    {
+      "table": "producto",
+      "row": 68,
+      "source_column_ordinal": 1,
+      "before_prefix": "Mandarino -PlantÃ³n joven",
+      "after_prefix": "Mandarino -Plantón joven"
+    },
+    {
+      "table": "producto",
+      "row": 69,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol piramidal, redondeado en su juventud, luego oval",
+      "after_prefix": "Árbol piramidal, redondeado en su juventud, luego oval,"
+    },
+    {
+      "table": "producto",
+      "row": 70,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol piramidal, redondeado en su juventud, luego oval",
+      "after_prefix": "Árbol piramidal, redondeado en su juventud, luego oval,"
+    },
+    {
+      "table": "producto",
+      "row": 71,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol piramidal, redondeado en su juventud, luego oval",
+      "after_prefix": "Árbol piramidal, redondeado en su juventud, luego oval,"
+    },
+    {
+      "table": "producto",
+      "row": 72,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol piramidal, redondeado en su juventud, luego oval",
+      "after_prefix": "Árbol piramidal, redondeado en su juventud, luego oval,"
+    },
+    {
+      "table": "producto",
+      "row": 73,
+      "source_column_ordinal": 1,
+      "before_prefix": "NÃ­spero Tanaca",
+      "after_prefix": "Níspero Tanaca"
+    },
+    {
+      "table": "producto",
+      "row": 73,
+      "source_column_ordinal": 5,
+      "before_prefix": "Aunque originario del Sudeste de China, el nÃ­spero lle",
+      "after_prefix": "Aunque originario del Sudeste de China, el níspero lleg"
+    },
+    {
+      "table": "producto",
+      "row": 74,
+      "source_column_ordinal": 5,
+      "before_prefix": "Existen dos hipÃ³tesis sobre el origen del olivo, una q",
+      "after_prefix": "Existen dos hipótesis sobre el origen del olivo, una qu"
+    },
+    {
+      "table": "producto",
+      "row": 76,
+      "source_column_ordinal": 5,
+      "before_prefix": "De crecimiento algo lento los primeros aÃ±os, llega a a",
+      "after_prefix": "De crecimiento algo lento los primeros años, llega a al"
+    },
+    {
+      "table": "producto",
+      "row": 77,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 78,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 79,
+      "source_column_ordinal": 1,
+      "before_prefix": "Mandarino 2 aÃ±os injerto",
+      "after_prefix": "Mandarino 2 años injerto"
+    },
+    {
+      "table": "producto",
+      "row": 80,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 81,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 82,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol que puede pasar de los 6 m de altura, en la regi",
+      "after_prefix": "árbol que puede pasar de los 6 m de altura, en la regió"
+    },
+    {
+      "table": "producto",
+      "row": 83,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 84,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 85,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 86,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 87,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 88,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 89,
+      "source_column_ordinal": 5,
+      "before_prefix": "Las principales especies de cerezo cultivadas en el mun",
+      "after_prefix": "Las principales especies de cerezo cultivadas en el mun"
+    },
+    {
+      "table": "producto",
+      "row": 91,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 92,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 93,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ã¡rbol de tamaÃ±o mediano que alcanza una altura mÃ¡xim",
+      "after_prefix": "árbol de tamaño mediano que alcanza una altura máxima d"
+    },
+    {
+      "table": "producto",
+      "row": 94,
+      "source_column_ordinal": 5,
+      "before_prefix": "pequeÃ±o Ã¡rbol caducifolio, a veces con porte arbustiv",
+      "after_prefix": "pequeño árbol caducifolio, a veces con porte arbustivo,"
+    },
+    {
+      "table": "producto",
+      "row": 95,
+      "source_column_ordinal": 5,
+      "before_prefix": "pequeÃ±o Ã¡rbol caducifolio, a veces con porte arbustiv",
+      "after_prefix": "pequeño árbol caducifolio, a veces con porte arbustivo,"
+    },
+    {
+      "table": "producto",
+      "row": 96,
+      "source_column_ordinal": 5,
+      "before_prefix": "pequeÃ±o Ã¡rbol caducifolio, a veces con porte arbustiv",
+      "after_prefix": "pequeño árbol caducifolio, a veces con porte arbustivo,"
+    },
+    {
+      "table": "producto",
+      "row": 97,
+      "source_column_ordinal": 5,
+      "before_prefix": "pequeÃ±o Ã¡rbol caducifolio, a veces con porte arbustiv",
+      "after_prefix": "pequeño árbol caducifolio, a veces con porte arbustivo,"
+    },
+    {
+      "table": "producto",
+      "row": 98,
+      "source_column_ordinal": 5,
+      "before_prefix": "pequeÃ±o Ã¡rbol caducifolio, a veces con porte arbustiv",
+      "after_prefix": "pequeño árbol caducifolio, a veces con porte arbustivo,"
+    },
+    {
+      "table": "producto",
+      "row": 99,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 100,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 101,
+      "source_column_ordinal": 1,
+      "before_prefix": "Limonero -PlantÃ³n joven",
+      "after_prefix": "Limonero -Plantón joven"
+    },
+    {
+      "table": "producto",
+      "row": 101,
+      "source_column_ordinal": 5,
+      "before_prefix": "El limonero, pertenece al grupo de los cÃ­tricos, tenie",
+      "after_prefix": "El limonero, pertenece al grupo de los cítricos, tenien"
+    },
+    {
+      "table": "producto",
+      "row": 102,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 103,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 104,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 105,
+      "source_column_ordinal": 5,
+      "before_prefix": "La higuera (Ficus carica L.) es un Ã¡rbol tÃ­pico de se",
+      "after_prefix": "La higuera (Ficus carica L.) es un árbol típico de seca"
+    },
+    {
+      "table": "producto",
+      "row": 106,
+      "source_column_ordinal": 5,
+      "before_prefix": "De crecimiento algo lento los primeros aÃ±os, llega a a",
+      "after_prefix": "De crecimiento algo lento los primeros años, llega a al"
+    },
+    {
+      "table": "producto",
+      "row": 107,
+      "source_column_ordinal": 5,
+      "before_prefix": "De crecimiento algo lento los primeros aÃ±os, llega a a",
+      "after_prefix": "De crecimiento algo lento los primeros años, llega a al"
+    },
+    {
+      "table": "producto",
+      "row": 108,
+      "source_column_ordinal": 5,
+      "before_prefix": "alcanza como mÃ¡ximo 10 m. de altura y tiene una copa g",
+      "after_prefix": "alcanza como máximo 10 m. de altura y tiene una copa gl"
+    },
+    {
+      "table": "producto",
+      "row": 109,
+      "source_column_ordinal": 5,
+      "before_prefix": "alcanza como mÃ¡ximo 10 m. de altura y tiene una copa g",
+      "after_prefix": "alcanza como máximo 10 m. de altura y tiene una copa gl"
+    },
+    {
+      "table": "producto",
+      "row": 110,
+      "source_column_ordinal": 5,
+      "before_prefix": "alcanza como mÃ¡ximo 10 m. de altura y tiene una copa g",
+      "after_prefix": "alcanza como máximo 10 m. de altura y tiene una copa gl"
+    },
+    {
+      "table": "producto",
+      "row": 111,
+      "source_column_ordinal": 5,
+      "before_prefix": "alcanza como mÃ¡ximo 10 m. de altura y tiene una copa g",
+      "after_prefix": "alcanza como máximo 10 m. de altura y tiene una copa gl"
+    },
+    {
+      "table": "producto",
+      "row": 112,
+      "source_column_ordinal": 5,
+      "before_prefix": "El limonero, pertenece al grupo de los cÃ­tricos, tenie",
+      "after_prefix": "El limonero, pertenece al grupo de los cítricos, tenien"
+    },
+    {
+      "table": "producto",
+      "row": 113,
+      "source_column_ordinal": 1,
+      "before_prefix": "NÃ­spero",
+      "after_prefix": "Níspero"
+    },
+    {
+      "table": "producto",
+      "row": 113,
+      "source_column_ordinal": 5,
+      "before_prefix": "Aunque originario del Sudeste de China, el nÃ­spero lle",
+      "after_prefix": "Aunque originario del Sudeste de China, el níspero lleg"
+    },
+    {
+      "table": "producto",
+      "row": 114,
+      "source_column_ordinal": 1,
+      "before_prefix": "NÃ­spero",
+      "after_prefix": "Níspero"
+    },
+    {
+      "table": "producto",
+      "row": 114,
+      "source_column_ordinal": 5,
+      "before_prefix": "Aunque originario del Sudeste de China, el nÃ­spero lle",
+      "after_prefix": "Aunque originario del Sudeste de China, el níspero lleg"
+    },
+    {
+      "table": "producto",
+      "row": 115,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 116,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 117,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 118,
+      "source_column_ordinal": 5,
+      "before_prefix": "Ãrbol caducifolio de porte bajo con corteza lisa, de c",
+      "after_prefix": "Árbol caducifolio de porte bajo con corteza lisa, de co"
+    },
+    {
+      "table": "producto",
+      "row": 119,
+      "source_column_ordinal": 5,
+      "before_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t",
+      "after_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t"
+    },
+    {
+      "table": "producto",
+      "row": 120,
+      "source_column_ordinal": 5,
+      "before_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t",
+      "after_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t"
+    },
+    {
+      "table": "producto",
+      "row": 121,
+      "source_column_ordinal": 5,
+      "before_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t",
+      "after_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t"
+    },
+    {
+      "table": "producto",
+      "row": 122,
+      "source_column_ordinal": 5,
+      "before_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t",
+      "after_prefix": "arbolito caducifolio de 4-6 m de altura con el tronco t"
+    },
+    {
+      "table": "producto",
+      "row": 124,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 125,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 126,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 127,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 128,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 129,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 130,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 131,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    },
+    {
+      "table": "producto",
+      "row": 133,
+      "source_column_ordinal": 5,
+      "before_prefix": "Limpitatubos. arbolito de 6-7 m de altura. Ramas flexib",
+      "after_prefix": "Limpitatubos. arbolito de 6-7 m de altura. Ramas flexib"
+    },
+    {
+      "table": "producto",
+      "row": 134,
+      "source_column_ordinal": 5,
+      "before_prefix": "Limpitatubos. arbolito de 6-7 m de altura. Ramas flexib",
+      "after_prefix": "Limpitatubos. arbolito de 6-7 m de altura. Ramas flexib"
+    },
+    {
+      "table": "producto",
+      "row": 140,
+      "source_column_ordinal": 5,
+      "before_prefix": "Por su capacidad de soportar podas, pueden ser fÃ¡cilme",
+      "after_prefix": "Por su capacidad de soportar podas, pueden ser fácilmen"
+    },
+    {
+      "table": "producto",
+      "row": 141,
+      "source_column_ordinal": 5,
+      "before_prefix": "Por su capacidad de soportar podas, pueden ser fÃ¡cilme",
+      "after_prefix": "Por su capacidad de soportar podas, pueden ser fácilmen"
+    },
+    {
+      "table": "producto",
+      "row": 142,
+      "source_column_ordinal": 5,
+      "before_prefix": "Por su capacidad de soportar podas, pueden ser fÃ¡cilme",
+      "after_prefix": "Por su capacidad de soportar podas, pueden ser fácilmen"
+    },
+    {
+      "table": "producto",
+      "row": 151,
+      "source_column_ordinal": 5,
+      "before_prefix": "Arbusto excepcional por su floraciÃ³n otoÃ±al, invernal",
+      "after_prefix": "Arbusto excepcional por su floración otoñal, invernal o"
+    },
+    {
+      "table": "producto",
+      "row": 152,
+      "source_column_ordinal": 5,
+      "before_prefix": "Arbusto excepcional por su floraciÃ³n otoÃ±al, invernal",
+      "after_prefix": "Arbusto excepcional por su floración otoñal, invernal o"
+    },
+    {
+      "table": "producto",
+      "row": 153,
+      "source_column_ordinal": 5,
+      "before_prefix": "Arbusto excepcional por su floraciÃ³n otoÃ±al, invernal",
+      "after_prefix": "Arbusto excepcional por su floración otoñal, invernal o"
+    },
+    {
+      "table": "producto",
+      "row": 154,
+      "source_column_ordinal": 5,
+      "before_prefix": "Limpitatubos. arbolito de 6-7 m de altura. Ramas flexib",
+      "after_prefix": "Limpitatubos. arbolito de 6-7 m de altura. Ramas flexib"
+    },
+    {
+      "table": "producto",
+      "row": 168,
+      "source_column_ordinal": 1,
+      "before_prefix": "Wisteria Sinensis INJERTADAS DECÃƒâ€œ",
+      "after_prefix": "Wisteria Sinensis INJERTADAS DECÃ“"
+    },
+    {
+      "table": "producto",
+      "row": 176,
+      "source_column_ordinal": 1,
+      "before_prefix": "Expositor Ãrboles clima continental",
+      "after_prefix": "Expositor Árboles clima continental"
+    },
+    {
+      "table": "producto",
+      "row": 177,
+      "source_column_ordinal": 1,
+      "before_prefix": "Expositor Ãrboles clima mediterrÃ¡neo",
+      "after_prefix": "Expositor Árboles clima mediterráneo"
+    },
+    {
+      "table": "producto",
+      "row": 178,
+      "source_column_ordinal": 1,
+      "before_prefix": "Expositor Ãrboles borde del mar",
+      "after_prefix": "Expositor Árboles borde del mar"
+    },
+    {
+      "table": "producto",
+      "row": 209,
+      "source_column_ordinal": 1,
+      "before_prefix": "Pleioblastus distichus-BambÃº enano",
+      "after_prefix": "Pleioblastus distichus-Bambú enano"
+    },
+    {
+      "table": "producto",
+      "row": 229,
+      "source_column_ordinal": 1,
+      "before_prefix": "Pinus Pinea -Pino PiÃ±onero",
+      "after_prefix": "Pinus Pinea -Pino Piñonero"
+    },
+    {
+      "table": "producto",
+      "row": 276,
+      "source_column_ordinal": 5,
+      "before_prefix": "Acacia dealbata. Nombre comÃºn o vulgar: Mimosa fina, M",
+      "after_prefix": "Acacia dealbata. Nombre común o vulgar: Mimosa fina, Mi"
+    }
+  ],
+  "notes": [
+    "Se mantiene ID_producto VARCHAR(15) como PK, sin CodigoProducto adicional.",
+    "Se mantiene la PK compuesta de detalle_pedido (ID_pedido,ID_producto), sin ID_detalle_pedido.",
+    "Se mantiene la PK compuesta de pago (ID_cliente,id_transaccion), sin ID_pago.",
+    "No se aplican los 27 cambios FK identificados para la fuente distinta de EA1.",
+    "No se ejecutó ninguna base de datos durante esta reparación."
+  ]
+}
