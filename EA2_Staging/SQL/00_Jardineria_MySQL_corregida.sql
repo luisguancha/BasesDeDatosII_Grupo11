@@ -1,13 +1,4 @@
--- Jardinería: fuente de EA2 adaptada localmente para MySQL 8.x.
--- Archivo suministrado: DROP DATABASE IF EXISTS jardineria;.txt.
--- No es el archivo jardineria_mysql.sql publicado en el foro.
--- Se recupera una capa de codificación, se cambia IDENTITY por AUTO_INCREMENT,
--- se explicitan los códigos originales de clientes y pedidos y se relacionan
--- las categorías de producto por su identificador numérico.
--- No se cambian fechas, cantidades, precios, estados ni referencias hijas.
--- Los códigos originales se contrastaron con la publicación primaria:
--- https://gist.github.com/josejuansanchez/c408725e848afd64dd9a20ab37fba8c9
--- No contiene DROP, DELETE ni TRUNCATE. Ejecutar en una base nueva.
+
 SET NAMES utf8mb4;
 CREATE DATABASE jardineria CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE jardineria;
