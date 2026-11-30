@@ -1,0 +1,1407 @@
+{
+  "inicio_utc": "2026-11-30T03:08:47.671793+00:00",
+  "fin_utc": "2026-11-30T03:09:15.005039+00:00",
+  "motor": {
+    "version": "8.4.8",
+    "puerto": "3307",
+    "codificacion": "utf8mb4"
+  },
+  "bases_prueba": [
+    "jardineria_ea4_calidad",
+    "staging_jardineria_ea4_calidad",
+    "datamart_jardineria_ea4_calidad"
+  ],
+  "controles_automatizados": 176,
+  "correctos": 176,
+  "staging": [
+    {
+      "tabla": "stg_oficina",
+      "filas": 9
+    },
+    {
+      "tabla": "stg_empleado",
+      "filas": 31
+    },
+    {
+      "tabla": "stg_categoria_producto",
+      "filas": 5
+    },
+    {
+      "tabla": "stg_cliente",
+      "filas": 36
+    },
+    {
+      "tabla": "stg_pedido",
+      "filas": 115
+    },
+    {
+      "tabla": "stg_producto",
+      "filas": 276
+    },
+    {
+      "tabla": "stg_detalle_pedido",
+      "filas": 318
+    },
+    {
+      "tabla": "stg_pago",
+      "filas": 26
+    }
+  ],
+  "totales": [
+    {
+      "etapa": "origen",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    },
+    {
+      "etapa": "staging",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    },
+    {
+      "etapa": "datamart",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    }
+  ],
+  "huella_antes_recarga": "89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0",
+  "huella_despues_recarga": "89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0",
+  "errores_controlados": [
+    {
+      "prueba": "Producto inexistente",
+      "rechazada": true,
+      "datamart_conservado": true,
+      "mensaje_mysql": "ERROR 1644 (45000) at line 1: Data Mart: hay detalles sin relacion, cantidad o precio valido."
+    },
+    {
+      "prueba": "Cantidad negativa",
+      "rechazada": true,
+      "datamart_conservado": true,
+      "mensaje_mysql": "ERROR 1644 (45000) at line 1: Data Mart: hay detalles sin relacion, cantidad o precio valido."
+    },
+    {
+      "prueba": "Cliente sin nombre",
+      "rechazada": true,
+      "datamart_conservado": true,
+      "mensaje_mysql": "ERROR 1644 (45000) at line 1: Data Mart: hay clientes incompletos o representantes inexistentes."
+    },
+    {
+      "prueba": "Estado desconocido",
+      "rechazada": true,
+      "datamart_conservado": true,
+      "mensaje_mysql": "ERROR 1644 (45000) at line 1: Data Mart: hay pedidos sin cliente, fecha o estado valido."
+    },
+    {
+      "prueba": "Lote mezclado",
+      "rechazada": true,
+      "datamart_conservado": true,
+      "mensaje_mysql": "ERROR 1644 (45000) at line 1: Data Mart: Staging contiene marcas de extraccion distintas."
+    }
+  ],
+  "respaldos": [
+    {
+      "respaldo": "BK_jardineria_ea3.sql",
+      "tablas_verificadas": 8,
+      "sha256": "1d4bc86239ad343cf5984f916cba3cb5bffe5213685a0c2c40231dc68a32a05a"
+    },
+    {
+      "respaldo": "BK_staging_jardineria_ea3.sql",
+      "tablas_verificadas": 8,
+      "sha256": "cbe84824d407a2d1bfcc72e0265838a7727cf3bb8c24169db45bb02c4c26cc8c"
+    },
+    {
+      "respaldo": "BK_datamart_jardineria_ea3.sql",
+      "tablas_verificadas": 6,
+      "sha256": "c4a0fde76f0056d2d6dd7f7ebed34950203115f59b4f5dc60dc5ea907a95ac51"
+    }
+  ],
+  "incidencias_fecha": [
+    {
+      "id_pedido": "27",
+      "fecha_pedido": "2009-02-07",
+      "fecha_entrega_original": "NULL",
+      "fecha_entrega_validada": "NULL",
+      "incidencia": "ENTREGADO_SIN_FECHA"
+    },
+    {
+      "id_pedido": "45",
+      "fecha_pedido": "2009-04-01",
+      "fecha_entrega_original": "2009-03-07",
+      "fecha_entrega_validada": "NULL",
+      "incidencia": "ENTREGA_ANTERIOR_AL_PEDIDO"
+    },
+    {
+      "id_pedido": "46",
+      "fecha_pedido": "2009-04-03",
+      "fecha_entrega_original": "2009-03-05",
+      "fecha_entrega_validada": "NULL",
+      "incidencia": "ENTREGA_ANTERIOR_AL_PEDIDO"
+    },
+    {
+      "id_pedido": "47",
+      "fecha_pedido": "2009-04-15",
+      "fecha_entrega_original": "2009-03-17",
+      "fecha_entrega_validada": "NULL",
+      "incidencia": "ENTREGA_ANTERIOR_AL_PEDIDO"
+    },
+    {
+      "id_pedido": "67",
+      "fecha_pedido": "2009-02-07",
+      "fecha_entrega_original": "NULL",
+      "fecha_entrega_validada": "NULL",
+      "incidencia": "ENTREGADO_SIN_FECHA"
+    },
+    {
+      "id_pedido": "83",
+      "fecha_pedido": "2009-01-24",
+      "fecha_entrega_original": "NULL",
+      "fecha_entrega_validada": "NULL",
+      "incidencia": "ENTREGADO_SIN_FECHA"
+    }
+  ],
+  "observaciones": [
+    {
+      "productos_sin_ventas": "129",
+      "pedidos_sin_detalle": "0"
+    }
+  ],
+  "tratamiento_fechas": "Se conservan las fechas originales; las no confiables se exponen como NULL con incidencia y no intervienen en dias_entrega_validos. La corrección de la fuente requiere fechas confirmadas.",
+  "alcance": "Se ejecutó la cadena MySQL de EA3 y sus respaldos. EA1 SQL Server y EA2 se conservan como entregas históricas; no se afirma haberlas ejecutado en este motor.",
+  "controles": [
+    {
+      "prueba": "Exactitud stg_oficina faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_oficina sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_oficina campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_empleado faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_empleado sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_empleado campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_categoria_producto faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_categoria_producto sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_categoria_producto campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_cliente faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_cliente sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_cliente campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_pedido faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_pedido sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_pedido campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_producto faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_producto sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_producto campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_detalle_pedido faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_detalle_pedido sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_detalle_pedido campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_pago faltantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_pago sobrantes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exactitud stg_pago campos diferentes",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.categoria_producto",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.categoria_producto",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.cliente",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.cliente",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.detalle_pedido",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.detalle_pedido",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.empleado",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.empleado",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.oficina",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.oficina",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.pago",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.pago",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.pedido",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.pedido",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única jardineria_ea4_calidad.producto",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios jardineria_ea4_calidad.producto",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_categoria_producto",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_categoria_producto",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_cliente",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_cliente",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_detalle_pedido",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_detalle_pedido",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_empleado",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_empleado",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_oficina",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_oficina",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_pago",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_pago",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_pedido",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_pedido",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única staging_jardineria_ea4_calidad.stg_producto",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios staging_jardineria_ea4_calidad.stg_producto",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única datamart_jardineria_ea4_calidad.dimcliente",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios datamart_jardineria_ea4_calidad.dimcliente",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única datamart_jardineria_ea4_calidad.dimestado",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios datamart_jardineria_ea4_calidad.dimestado",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única datamart_jardineria_ea4_calidad.dimproducto",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios datamart_jardineria_ea4_calidad.dimproducto",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única datamart_jardineria_ea4_calidad.dimtiempo",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios datamart_jardineria_ea4_calidad.dimtiempo",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única datamart_jardineria_ea4_calidad.dimvendedor",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios datamart_jardineria_ea4_calidad.dimvendedor",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clave única datamart_jardineria_ea4_calidad.factventas",
+      "categoria": "Unicidad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Campos obligatorios datamart_jardineria_ea4_calidad.factventas",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging empleado.ID_oficina",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging empleado.ID_jefe",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging cliente.ID_empleado_rep_ventas",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging pedido.ID_cliente",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging producto.Categoria",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging detalle_pedido.ID_pedido",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging detalle_pedido.ID_producto",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación Staging pago.ID_cliente",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación del hecho con DimTiempo",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación del hecho con DimProducto",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación del hecho con DimCliente",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación del hecho con DimVendedor",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Relación del hecho con DimEstado",
+      "categoria": "Integridad",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Texto obligatorio stg_producto.nombre",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Texto obligatorio stg_cliente.nombre_cliente",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Texto obligatorio stg_cliente.ciudad",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Texto obligatorio stg_empleado.nombre",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Cantidades y precios válidos",
+      "categoria": "Validez",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Inventario y precios del catálogo",
+      "categoria": "Validez",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Pagos no negativos",
+      "categoria": "Validez",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Estados admitidos",
+      "categoria": "Validez",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Staging con ocho tablas",
+      "categoria": "Estructura",
+      "esperado": "8",
+      "obtenido": "8",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Staging sin llaves foráneas",
+      "categoria": "Estructura",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Prefijo stg en las ocho tablas",
+      "categoria": "Estructura",
+      "esperado": "8",
+      "obtenido": "8",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "fecha_carga obligatoria en las ocho tablas",
+      "categoria": "Estructura",
+      "esperado": "8",
+      "obtenido": "8",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Una marca de extracción por lote",
+      "categoria": "Trazabilidad",
+      "esperado": "1",
+      "obtenido": "1",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Calendario continuo",
+      "categoria": "Validez",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Atributos del calendario",
+      "categoria": "Validez",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Catálogo completo",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Clientes completos",
+      "categoria": "Completitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Correspondencia de cada hecho y sus dimensiones",
+      "categoria": "Exactitud",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Conteos, unidades e importe en las tres etapas",
+      "categoria": "Conciliación",
+      "esperado": "Iguales",
+      "obtenido": "318 detalles",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Fechas anteriores excluidas del cálculo de duración",
+      "categoria": "Tratamiento",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Incidencias sin una fecha de entrega inventada",
+      "categoria": "Tratamiento",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Todos los pedidos están en la vista de calidad",
+      "categoria": "Tratamiento",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Recarga conserva datos de negocio sin duplicarlos",
+      "categoria": "Recarga",
+      "esperado": "89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0",
+      "obtenido": "89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Error controlado Producto inexistente",
+      "categoria": "Protección de carga",
+      "esperado": "Rechazo y Data Mart intacto",
+      "obtenido": "Rechazo y Data Mart intacto",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Error controlado Cantidad negativa",
+      "categoria": "Protección de carga",
+      "esperado": "Rechazo y Data Mart intacto",
+      "obtenido": "Rechazo y Data Mart intacto",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Error controlado Cliente sin nombre",
+      "categoria": "Protección de carga",
+      "esperado": "Rechazo y Data Mart intacto",
+      "obtenido": "Rechazo y Data Mart intacto",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Error controlado Estado desconocido",
+      "categoria": "Protección de carga",
+      "esperado": "Rechazo y Data Mart intacto",
+      "obtenido": "Rechazo y Data Mart intacto",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Error controlado Lote mezclado",
+      "categoria": "Protección de carga",
+      "esperado": "Rechazo y Data Mart intacto",
+      "obtenido": "Rechazo y Data Mart intacto",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo categoria_producto faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo categoria_producto sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo categoria_producto campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo cliente faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo cliente sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo cliente campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo detalle_pedido faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo detalle_pedido sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo detalle_pedido campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo empleado faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo empleado sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo empleado campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo oficina faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo oficina sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo oficina campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo pago faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo pago sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo pago campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo pedido faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo pedido sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo pedido campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo producto faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo producto sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo producto campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_categoria_producto faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_categoria_producto sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_categoria_producto campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_cliente faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_cliente sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_cliente campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_detalle_pedido faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_detalle_pedido sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_detalle_pedido campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_empleado faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_empleado sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_empleado campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_oficina faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_oficina sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_oficina campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_pago faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_pago sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_pago campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_pedido faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_pedido sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_pedido campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_producto faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_producto sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo stg_producto campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimcliente faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimcliente sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimcliente campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimestado faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimestado sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimestado campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimproducto faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimproducto sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimproducto campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimtiempo faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimtiempo sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimtiempo campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimvendedor faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimvendedor sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo dimvendedor campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo factventas faltantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo factventas sobrantes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Respaldo factventas campos diferentes",
+      "categoria": "Respaldo",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Hechos restaurados con todas las dimensiones de negocio",
+      "categoria": "Respaldo",
+      "esperado": "89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0",
+      "obtenido": "89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0",
+      "resultado": "CORRECTO"
+    }
+  ]
+}

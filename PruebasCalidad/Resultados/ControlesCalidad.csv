@@ -1,0 +1,177 @@
+﻿prueba,categoria,esperado,obtenido,resultado
+Exactitud stg_oficina faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_oficina sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_oficina campos diferentes,Exactitud,0,0,CORRECTO
+Exactitud stg_empleado faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_empleado sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_empleado campos diferentes,Exactitud,0,0,CORRECTO
+Exactitud stg_categoria_producto faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_categoria_producto sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_categoria_producto campos diferentes,Exactitud,0,0,CORRECTO
+Exactitud stg_cliente faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_cliente sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_cliente campos diferentes,Exactitud,0,0,CORRECTO
+Exactitud stg_pedido faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_pedido sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_pedido campos diferentes,Exactitud,0,0,CORRECTO
+Exactitud stg_producto faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_producto sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_producto campos diferentes,Exactitud,0,0,CORRECTO
+Exactitud stg_detalle_pedido faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_detalle_pedido sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_detalle_pedido campos diferentes,Exactitud,0,0,CORRECTO
+Exactitud stg_pago faltantes,Exactitud,0,0,CORRECTO
+Exactitud stg_pago sobrantes,Exactitud,0,0,CORRECTO
+Exactitud stg_pago campos diferentes,Exactitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.categoria_producto,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.categoria_producto,Completitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.cliente,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.cliente,Completitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.detalle_pedido,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.detalle_pedido,Completitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.empleado,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.empleado,Completitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.oficina,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.oficina,Completitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.pago,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.pago,Completitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.pedido,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.pedido,Completitud,0,0,CORRECTO
+Clave única jardineria_ea4_calidad.producto,Unicidad,0,0,CORRECTO
+Campos obligatorios jardineria_ea4_calidad.producto,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_categoria_producto,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_categoria_producto,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_cliente,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_cliente,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_detalle_pedido,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_detalle_pedido,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_empleado,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_empleado,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_oficina,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_oficina,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_pago,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_pago,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_pedido,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_pedido,Completitud,0,0,CORRECTO
+Clave única staging_jardineria_ea4_calidad.stg_producto,Unicidad,0,0,CORRECTO
+Campos obligatorios staging_jardineria_ea4_calidad.stg_producto,Completitud,0,0,CORRECTO
+Clave única datamart_jardineria_ea4_calidad.dimcliente,Unicidad,0,0,CORRECTO
+Campos obligatorios datamart_jardineria_ea4_calidad.dimcliente,Completitud,0,0,CORRECTO
+Clave única datamart_jardineria_ea4_calidad.dimestado,Unicidad,0,0,CORRECTO
+Campos obligatorios datamart_jardineria_ea4_calidad.dimestado,Completitud,0,0,CORRECTO
+Clave única datamart_jardineria_ea4_calidad.dimproducto,Unicidad,0,0,CORRECTO
+Campos obligatorios datamart_jardineria_ea4_calidad.dimproducto,Completitud,0,0,CORRECTO
+Clave única datamart_jardineria_ea4_calidad.dimtiempo,Unicidad,0,0,CORRECTO
+Campos obligatorios datamart_jardineria_ea4_calidad.dimtiempo,Completitud,0,0,CORRECTO
+Clave única datamart_jardineria_ea4_calidad.dimvendedor,Unicidad,0,0,CORRECTO
+Campos obligatorios datamart_jardineria_ea4_calidad.dimvendedor,Completitud,0,0,CORRECTO
+Clave única datamart_jardineria_ea4_calidad.factventas,Unicidad,0,0,CORRECTO
+Campos obligatorios datamart_jardineria_ea4_calidad.factventas,Completitud,0,0,CORRECTO
+Relación Staging empleado.ID_oficina,Integridad,0,0,CORRECTO
+Relación Staging empleado.ID_jefe,Integridad,0,0,CORRECTO
+Relación Staging cliente.ID_empleado_rep_ventas,Integridad,0,0,CORRECTO
+Relación Staging pedido.ID_cliente,Integridad,0,0,CORRECTO
+Relación Staging producto.Categoria,Integridad,0,0,CORRECTO
+Relación Staging detalle_pedido.ID_pedido,Integridad,0,0,CORRECTO
+Relación Staging detalle_pedido.ID_producto,Integridad,0,0,CORRECTO
+Relación Staging pago.ID_cliente,Integridad,0,0,CORRECTO
+Relación del hecho con DimTiempo,Integridad,0,0,CORRECTO
+Relación del hecho con DimProducto,Integridad,0,0,CORRECTO
+Relación del hecho con DimCliente,Integridad,0,0,CORRECTO
+Relación del hecho con DimVendedor,Integridad,0,0,CORRECTO
+Relación del hecho con DimEstado,Integridad,0,0,CORRECTO
+Texto obligatorio stg_producto.nombre,Completitud,0,0,CORRECTO
+Texto obligatorio stg_cliente.nombre_cliente,Completitud,0,0,CORRECTO
+Texto obligatorio stg_cliente.ciudad,Completitud,0,0,CORRECTO
+Texto obligatorio stg_empleado.nombre,Completitud,0,0,CORRECTO
+Cantidades y precios válidos,Validez,0,0,CORRECTO
+Inventario y precios del catálogo,Validez,0,0,CORRECTO
+Pagos no negativos,Validez,0,0,CORRECTO
+Estados admitidos,Validez,0,0,CORRECTO
+Staging con ocho tablas,Estructura,8,8,CORRECTO
+Staging sin llaves foráneas,Estructura,0,0,CORRECTO
+Prefijo stg en las ocho tablas,Estructura,8,8,CORRECTO
+fecha_carga obligatoria en las ocho tablas,Estructura,8,8,CORRECTO
+Una marca de extracción por lote,Trazabilidad,1,1,CORRECTO
+Calendario continuo,Validez,0,0,CORRECTO
+Atributos del calendario,Validez,0,0,CORRECTO
+Catálogo completo,Completitud,0,0,CORRECTO
+Clientes completos,Completitud,0,0,CORRECTO
+Correspondencia de cada hecho y sus dimensiones,Exactitud,0,0,CORRECTO
+"Conteos, unidades e importe en las tres etapas",Conciliación,Iguales,318 detalles,CORRECTO
+Fechas anteriores excluidas del cálculo de duración,Tratamiento,0,0,CORRECTO
+Incidencias sin una fecha de entrega inventada,Tratamiento,0,0,CORRECTO
+Todos los pedidos están en la vista de calidad,Tratamiento,0,0,CORRECTO
+Recarga conserva datos de negocio sin duplicarlos,Recarga,89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0,89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0,CORRECTO
+Error controlado Producto inexistente,Protección de carga,Rechazo y Data Mart intacto,Rechazo y Data Mart intacto,CORRECTO
+Error controlado Cantidad negativa,Protección de carga,Rechazo y Data Mart intacto,Rechazo y Data Mart intacto,CORRECTO
+Error controlado Cliente sin nombre,Protección de carga,Rechazo y Data Mart intacto,Rechazo y Data Mart intacto,CORRECTO
+Error controlado Estado desconocido,Protección de carga,Rechazo y Data Mart intacto,Rechazo y Data Mart intacto,CORRECTO
+Error controlado Lote mezclado,Protección de carga,Rechazo y Data Mart intacto,Rechazo y Data Mart intacto,CORRECTO
+Respaldo categoria_producto faltantes,Respaldo,0,0,CORRECTO
+Respaldo categoria_producto sobrantes,Respaldo,0,0,CORRECTO
+Respaldo categoria_producto campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo cliente faltantes,Respaldo,0,0,CORRECTO
+Respaldo cliente sobrantes,Respaldo,0,0,CORRECTO
+Respaldo cliente campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo detalle_pedido faltantes,Respaldo,0,0,CORRECTO
+Respaldo detalle_pedido sobrantes,Respaldo,0,0,CORRECTO
+Respaldo detalle_pedido campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo empleado faltantes,Respaldo,0,0,CORRECTO
+Respaldo empleado sobrantes,Respaldo,0,0,CORRECTO
+Respaldo empleado campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo oficina faltantes,Respaldo,0,0,CORRECTO
+Respaldo oficina sobrantes,Respaldo,0,0,CORRECTO
+Respaldo oficina campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo pago faltantes,Respaldo,0,0,CORRECTO
+Respaldo pago sobrantes,Respaldo,0,0,CORRECTO
+Respaldo pago campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo pedido faltantes,Respaldo,0,0,CORRECTO
+Respaldo pedido sobrantes,Respaldo,0,0,CORRECTO
+Respaldo pedido campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo producto faltantes,Respaldo,0,0,CORRECTO
+Respaldo producto sobrantes,Respaldo,0,0,CORRECTO
+Respaldo producto campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_categoria_producto faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_categoria_producto sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_categoria_producto campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_cliente faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_cliente sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_cliente campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_detalle_pedido faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_detalle_pedido sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_detalle_pedido campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_empleado faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_empleado sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_empleado campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_oficina faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_oficina sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_oficina campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_pago faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_pago sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_pago campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_pedido faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_pedido sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_pedido campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo stg_producto faltantes,Respaldo,0,0,CORRECTO
+Respaldo stg_producto sobrantes,Respaldo,0,0,CORRECTO
+Respaldo stg_producto campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo dimcliente faltantes,Respaldo,0,0,CORRECTO
+Respaldo dimcliente sobrantes,Respaldo,0,0,CORRECTO
+Respaldo dimcliente campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo dimestado faltantes,Respaldo,0,0,CORRECTO
+Respaldo dimestado sobrantes,Respaldo,0,0,CORRECTO
+Respaldo dimestado campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo dimproducto faltantes,Respaldo,0,0,CORRECTO
+Respaldo dimproducto sobrantes,Respaldo,0,0,CORRECTO
+Respaldo dimproducto campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo dimtiempo faltantes,Respaldo,0,0,CORRECTO
+Respaldo dimtiempo sobrantes,Respaldo,0,0,CORRECTO
+Respaldo dimtiempo campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo dimvendedor faltantes,Respaldo,0,0,CORRECTO
+Respaldo dimvendedor sobrantes,Respaldo,0,0,CORRECTO
+Respaldo dimvendedor campos diferentes,Respaldo,0,0,CORRECTO
+Respaldo factventas faltantes,Respaldo,0,0,CORRECTO
+Respaldo factventas sobrantes,Respaldo,0,0,CORRECTO
+Respaldo factventas campos diferentes,Respaldo,0,0,CORRECTO
+Hechos restaurados con todas las dimensiones de negocio,Respaldo,89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0,89d95b2a9cbd849242e74c25cd3a33286b2f9ece95a23c69880178ddbb4302c0,CORRECTO

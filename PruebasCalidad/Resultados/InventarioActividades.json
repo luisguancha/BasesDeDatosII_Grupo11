@@ -1,0 +1,202 @@
+[
+  {
+    "archivo": "EA1_ModeloEstrella/Informe/EA1_Grupo11_ModeloEstrella_Jardineria.pdf",
+    "bytes": 429917,
+    "sha256": "70f609b462bc93ca84b6fdb0fabb042ee0778532a2e93c122928259fbbe18834"
+  },
+  {
+    "archivo": "EA1_ModeloEstrella/SQLServer/00_CrearFuente_SQLServer.sql",
+    "bytes": 141714,
+    "sha256": "70b39fb6865bf8a9d100705a51cab589f765a240cece8709314b2ec9bda9a687"
+  },
+  {
+    "archivo": "EA1_ModeloEstrella/SQLServer/01_CrearModeloEstrella.sql",
+    "bytes": 4018,
+    "sha256": "ab375eebb5e750d4b7f343f7b10dc2b91b1cf3bd0686e2288b0ca7618a773cee"
+  },
+  {
+    "archivo": "EA1_ModeloEstrella/SQLServer/02_CargarDataMart.sql",
+    "bytes": 5105,
+    "sha256": "eb041ed8673dd781a9e6bae7ddaa653327a61ef4295a9d7d5187a212fc53eac1"
+  },
+  {
+    "archivo": "EA1_ModeloEstrella/SQLServer/03_ConsultasAnaliticas.sql",
+    "bytes": 1814,
+    "sha256": "30be55402f5f03a915362f1e601421aaa77d51e38788912abd64125879f7e8b6"
+  },
+  {
+    "archivo": "EA1_ModeloEstrella/SQLServer/04_Validaciones.sql",
+    "bytes": 1756,
+    "sha256": "98e90630698693bd3e29172688b2699f4daa51822e30db9c535da14f89f6781b"
+  },
+  {
+    "archivo": "EA1_ModeloEstrella/Diagramas/ModeloEstrella_Jardineria.png",
+    "bytes": 339710,
+    "sha256": "13be8777c48d86154a8d72f85dd97d42e4ab9748f58bcfe9dcc471a9dfc03f9b"
+  },
+  {
+    "archivo": "EA1_ModeloEstrella/Diagramas/ModeloEstrella_Jardineria.drawio",
+    "bytes": 18058,
+    "sha256": "0432cd1aa0c79766ca2ffb2fd9efe40353627e05cd2ea3783af3d2f24f8f3836"
+  },
+  {
+    "archivo": "EA2_Staging/EA2_Grupo11_Staging_Jardineria.pdf",
+    "bytes": 232586,
+    "sha256": "370c9925cff6dc1621606d7a6c2aa45233e21509478d76e00ee2a19bb7d6e9ce"
+  },
+  {
+    "archivo": "EA2_Staging/Anexos/Correcciones_fuente.json",
+    "bytes": 106906,
+    "sha256": "b54644924f13a935ab7772a38d7abbf6f22a4f7a0f770010f375741e24e34202"
+  },
+  {
+    "archivo": "EA2_Staging/Anexos/Fuente_actividad2_sin_modificar.txt",
+    "bytes": 140279,
+    "sha256": "cbdeaec19921d954f9014267408f0882b53a237e8bd26c6324e48747fff9ac54"
+  },
+  {
+    "archivo": "EA2_Staging/Anexos/Resultados_verificados.json",
+    "bytes": 10840,
+    "sha256": "5d2e377a2d41ee5a4b9755393613313187c06b1b05225604680b2c5be0ceb0a7"
+  },
+  {
+    "archivo": "EA2_Staging/Anexos/Validacion_y_restauracion.txt",
+    "bytes": 3306,
+    "sha256": "fe60fcd32ae1d49e86adc62d9eec345e2616243be6d3d24cb2e12cbc5d31e6c1"
+  },
+  {
+    "archivo": "EA2_Staging/BK/BK_jardineria.sql",
+    "bytes": 118809,
+    "sha256": "6db098e43e2844ef52e7523b6460cf067c3f70ba7e7b71cd31884e3d2d771719"
+  },
+  {
+    "archivo": "EA2_Staging/BK/BK_staging_jardineria.sql",
+    "bytes": 118841,
+    "sha256": "bf3c26138be667745247914a4d979bc1f877ae2863557490b47945027c57b5b1"
+  },
+  {
+    "archivo": "EA2_Staging/Editable/Documento_base_editable.docx",
+    "bytes": 41757,
+    "sha256": "b36e60db5257c11fde3a6ac5f3b8bdd6b9dcc98ac2b2498f9dc8452c178a433a"
+  },
+  {
+    "archivo": "EA2_Staging/SQL/00_Jardineria_MySQL_corregida.sql",
+    "bytes": 232121,
+    "sha256": "7e1464307a3c641e83814a8d6a4b7a53c117466bee2e6da630a08db6f9d39fa2"
+  },
+  {
+    "archivo": "EA2_Staging/SQL/01_CrearStaging.sql",
+    "bytes": 4317,
+    "sha256": "24802305dde7f05e4dc171700d280577f8bf441f7d29d094726d22e60708ff17"
+  },
+  {
+    "archivo": "EA2_Staging/SQL/02_CargarStaging.sql",
+    "bytes": 3375,
+    "sha256": "6c1d65e54906cad7dd4ffd7753707ee7a72003d3c548eeb2f75a2b3f083af5df"
+  },
+  {
+    "archivo": "EA2_Staging/SQL/03_ValidarStaging.sql",
+    "bytes": 11838,
+    "sha256": "09a7d17f5ef25fad5162389521969bb8b3c9ad718212826a05d9c38a86d4553c"
+  },
+  {
+    "archivo": "EA2_Staging/SQL/04_RevisarResultadosEA1.sql",
+    "bytes": 936,
+    "sha256": "04150ab455fa2a5c90dc29fea68f8e7eca14c64d377d764462a4ade8963ea939"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/SQL/00_Origen_Jardineria.sql",
+    "bytes": 119233,
+    "sha256": "1d4bc86239ad343cf5984f916cba3cb5bffe5213685a0c2c40231dc68a32a05a"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/SQL/01_CrearStaging.sql",
+    "bytes": 3661,
+    "sha256": "7d1629aea42971ee2e1e08299768a7299b380ad4b81009b669f4efcf0304068f"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/SQL/02_CargarStaging.sql",
+    "bytes": 6811,
+    "sha256": "c88ed16fa4115bdc08649aebd698d1cabaa98e9a37f99627c228d23925f99f7e"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/SQL/03_CrearDataMart.sql",
+    "bytes": 5260,
+    "sha256": "62a19b5653dc21a0351aa1292ac58dcc33d86bcaac27e439e914bba407e7e89f"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/SQL/04_CargarDataMart.sql",
+    "bytes": 11129,
+    "sha256": "ccaa517bbd7c8efdc5c11f11df363e5b52a2853e47a73166db55e434aabe68b2"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/SQL/05_ValidarProceso.sql",
+    "bytes": 15104,
+    "sha256": "ba45af04b63ec626f8d1ec3eea8fe2038442f39f5334e0b13f1a3d72113e9dd2"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/SQL/06_ConsultasAnalisis.sql",
+    "bytes": 1241,
+    "sha256": "2b1893fd667db2e26da10c06147a151ff0fcc1323adade20fb1e4c30ebbde666"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/BK/BK_datamart_jardineria_ea3.sql",
+    "bytes": 197611,
+    "sha256": "c4a0fde76f0056d2d6dd7f7ebed34950203115f59b4f5dc60dc5ea907a95ac51"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/BK/BK_jardineria_ea3.sql",
+    "bytes": 119233,
+    "sha256": "1d4bc86239ad343cf5984f916cba3cb5bffe5213685a0c2c40231dc68a32a05a"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/BK/BK_staging_jardineria_ea3.sql",
+    "bytes": 142316,
+    "sha256": "cbe84824d407a2d1bfcc72e0265838a7727cf3bb8c24169db45bb02c4c26cc8c"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Anexos/Comprobacion_entrega.txt",
+    "bytes": 784,
+    "sha256": "17cd67f945aa070b157ef42c3d8363eddd55037a28e0c4d8b06d429060958afb"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Anexos/ModeloEstrella_Jardineria_EA3.drawio",
+    "bytes": 4205,
+    "sha256": "10606c0f1f62296746cf19d2e7fbd2cfade582c7952e5108a27b37d93908d67d"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Anexos/ModeloEstrella_Jardineria_EA3.png",
+    "bytes": 140004,
+    "sha256": "70c153a485cea1fae77f3104c90be3b9fe9dd4d88c5cc56437ce7649abf4eaa4"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Anexos/Resultados_verificados.json",
+    "bytes": 12187,
+    "sha256": "8d68d5759375264b271935c1b04b6d039f6c0d7e8f31115fb8e1021da0ead6c2"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Anexos/Salida_consultas_SQL.txt",
+    "bytes": 1169,
+    "sha256": "720fd17e942826833314925522bdf07191b16ccb5d42365ec06733ef47c0b01a"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Anexos/Salida_validacion_SQL.txt",
+    "bytes": 6222,
+    "sha256": "cc8f721531588faad9f1841ea0c3b20b7ef810cf4c96d3497186342c709f8e89"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Anexos/Trazabilidad_fuentes.txt",
+    "bytes": 2928,
+    "sha256": "17894d7856cd540b34c4096fe7d51af7162aa32339f25e07d57c3b8ca7fadb8c"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Informe/EA3_Grupo11_ProcesoETL.pdf",
+    "bytes": 420079,
+    "sha256": "35b5c54a478fe05e405a463a422d7c5484a25ec49e98089ed55e800aa66302e1"
+  },
+  {
+    "archivo": "EA3_ProcesoETL/Informe/EA3_Grupo11_ProcesoETL.docx",
+    "bytes": 230749,
+    "sha256": "0e4c59a74c3c1cfd94d4fa1c084dc5a4e4d9b8a426a59244185906617b292ae4"
+  }
+]
