@@ -1,4 +1,4 @@
-﻿-- SQL Server 2012+. Crear una sola vez dentro de la fuente jardineria.
+﻿
 USE jardineria;
 GO
 SET XACT_ABORT ON;
