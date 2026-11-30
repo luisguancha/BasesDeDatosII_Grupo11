@@ -1,0 +1,54 @@
+TRAZABILIDAD DE FUENTES Y VALIDACIONES DE EA3
+
+Archivo adjunto de la actividad 3: CreacionJardineria-1.rar.
+SHA256 RAR: EB79864A44046E6E03BD704C31D844ACED7298AE368874C33C5CC63143DED84E
+Contenido: CreacionJardineria.sql, 133484 bytes, sintaxis SQL Server.
+SHA256 SQL: 42C2E79C017A9BD25260E544F8A1D19ACB23B8876F3C00E5127CE59307935A24
+La comparacion de bytes confirmo que es igual a la fuente de EA1.
+
+La consigna pide revisar el modelo estrella y utilizar la base Staging previa.
+Por ello, el diseno de cinco dimensiones de EA1 se mantiene como referencia,
+y la fuente MySQL corregida y los BK de EA2 se restauraron en copias EA3.
+La copia del Staging anterior se comparo con el origen antes de reconstruir
+Staging con las cuatro correcciones pedidas. Ocho tablas, cero diferencias.
+Los resultados de la primera actividad no se trasladaron a esta fuente.
+
+Correspondencia entre esquemas:
+  EA1: producto.ID_producto entero y CodigoProducto descriptivo;
+       detalle_pedido.ID_detalle_pedido; pago.ID_pago.
+  EA2 y EA3: producto.ID_producto VARCHAR(15);
+       detalle_pedido PK (ID_pedido,ID_producto);
+       pago PK (ID_cliente,id_transaccion).
+  Data Mart EA3: id_producto_origen VARCHAR(15) y hecho unico por
+       (id_pedido,id_producto_origen). Cinco dimensiones y medidas DECIMAL.
+
+El archivo del foro corregido no se presento como descargado ni oficial.
+La adaptacion local ya documentada en EA2 se mantiene como fuente continuada.
+No se modificaron los entregables anteriores ni se inventaron fechas faltantes.
+
+Correcciones incorporadas en Staging:
+  Prefijo stg_ en las ocho tablas.
+  Ausencia de llaves foraneas en la zona de preparacion.
+  fecha_carga obligatoria y una marca por lote.
+  TRUNCATE antes de la recarga completa.
+
+La validacion compara cada columna original con igualdad binaria y manejo
+de NULL; excluye fecha_carga de esa igualdad porque es metadato nuevo.
+La correspondencia de los 318 hechos se contrasta contra la fuente con
+producto, cliente, representante, fecha, estado, linea, cantidad y precio.
+Se comparan ademas conteos, unidades e importes de las tres etapas.
+
+La segunda carga conservo la representacion de los datos de negocio:
+SHA256 antes y despues:
+22961b3d826c2d463a9d13edc8a5183b372183676a69ce64b65a1193eaa8ff04
+No se exigio igualdad de las claves internas ni de las marcas de ejecucion.
+
+Se introdujo temporalmente una referencia de producto inexistente en la copia
+Staging. La validacion la detecto y conservo el Data Mart. Luego se repuso
+Staging desde la fuente y se ejecuto de nuevo la carga y su comprobacion.
+
+Los tres respaldos se exportaron con mysqldump y se restauraron en bases
+nuevas con sufijo _prueba_bk. Se compararon todas las filas y columnas de
+las 8 tablas de origen, 8 de Staging y 6 del Data Mart, incluida fecha_carga.
+La vista de ventas se comprobo sobre el Data Mart restaurado.
+Resultados, hashes de respaldos y salidas reales: archivos de esta carpeta.

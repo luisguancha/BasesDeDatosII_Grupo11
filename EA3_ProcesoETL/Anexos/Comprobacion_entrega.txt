@@ -1,0 +1,12 @@
+COMPROBACION FINAL DE ENTREGA EA3
+
+Informe Word editable y PDF de 10 paginas, misma version.
+Revision visual completa de las 10 paginas: sin recortes ni desbordamientos.
+Siete SQL presentes y tres BK con hash coincidente con la verificacion.
+Los SQL entregados no dependen de bases internas de revision o prueba.
+Los BK se restauraron: origen 8 tablas, Staging 8, Data Mart 6 y vista.
+La recarga mantuvo 318 detalles, 8540 unidades, importe 217738.00 y 0 duplicados.
+La correspondencia de los hechos con el origen y sus dimensiones dio 0 errores.
+Cada tabla Staging lleva prefijo stg_ y fecha_carga; no tiene llaves foraneas.
+La bibliografia incluye las referencias solicitadas en la retroalimentacion.
+Paquete preparado para revision del estudiante y entrega en el aula.

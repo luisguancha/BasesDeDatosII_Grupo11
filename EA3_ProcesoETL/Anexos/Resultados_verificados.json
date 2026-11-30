@@ -1,0 +1,520 @@
+{
+  "motor": {
+    "version": "8.4.8",
+    "puerto": "3307",
+    "codificacion": "utf8mb4"
+  },
+  "staging_anterior": [
+    {
+      "tabla": "oficina",
+      "origen": "9",
+      "destino": "9",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "empleado",
+      "origen": "31",
+      "destino": "31",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "categoria_producto",
+      "origen": "5",
+      "destino": "5",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "cliente",
+      "origen": "36",
+      "destino": "36",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "pedido",
+      "origen": "115",
+      "destino": "115",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "producto",
+      "origen": "276",
+      "destino": "276",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "detalle_pedido",
+      "origen": "318",
+      "destino": "318",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "pago",
+      "origen": "26",
+      "destino": "26",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    }
+  ],
+  "staging": [
+    {
+      "tabla": "stg_oficina",
+      "origen": "9",
+      "destino": "9",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "stg_empleado",
+      "origen": "31",
+      "destino": "31",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "stg_categoria_producto",
+      "origen": "5",
+      "destino": "5",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "stg_cliente",
+      "origen": "36",
+      "destino": "36",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "stg_pedido",
+      "origen": "115",
+      "destino": "115",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "stg_producto",
+      "origen": "276",
+      "destino": "276",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "stg_detalle_pedido",
+      "origen": "318",
+      "destino": "318",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    },
+    {
+      "tabla": "stg_pago",
+      "origen": "26",
+      "destino": "26",
+      "faltantes": "0",
+      "sobrantes": "0",
+      "diferentes": "0"
+    }
+  ],
+  "validacion_hecho": {
+    "correspondencias_incorrectas": "0",
+    "hechos_huerfanos": "0"
+  },
+  "metadatos": {
+    "tablas_staging": "8",
+    "fk_staging": "0",
+    "tablas_fecha_carga": "8",
+    "tablas_prefijo": "8",
+    "fk_datamart": "5"
+  },
+  "dimensiones": [
+    {
+      "tabla": "DimTiempo",
+      "filas": "1461"
+    },
+    {
+      "tabla": "DimProducto",
+      "filas": "276"
+    },
+    {
+      "tabla": "DimCliente",
+      "filas": "36"
+    },
+    {
+      "tabla": "DimVendedor",
+      "filas": "32"
+    },
+    {
+      "tabla": "DimEstado",
+      "filas": "3"
+    },
+    {
+      "tabla": "FactVentas",
+      "filas": "318"
+    }
+  ],
+  "totales": [
+    {
+      "etapa": "origen",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    },
+    {
+      "etapa": "staging",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    },
+    {
+      "etapa": "datamart",
+      "detalles": "318",
+      "unidades": "8540",
+      "importe": "217738.00"
+    }
+  ],
+  "por_estado": [
+    {
+      "estado": "Entregado",
+      "detalles": "178",
+      "pedidos_con_detalle": "61",
+      "unidades": "4149",
+      "importe": "78451.00"
+    },
+    {
+      "estado": "Pendiente",
+      "detalles": "73",
+      "pedidos_con_detalle": "30",
+      "unidades": "2172",
+      "importe": "37569.00"
+    },
+    {
+      "estado": "Rechazado",
+      "detalles": "67",
+      "pedidos_con_detalle": "24",
+      "unidades": "2219",
+      "importe": "101718.00"
+    }
+  ],
+  "calidad": {
+    "pedidos_sin_detalle": "0",
+    "entregados_sin_fecha": "3",
+    "entregas_anteriores": "3",
+    "clientes_sin_representante": "0",
+    "hechos_vendedor_cero": "0",
+    "productos_sin_detalle": "129"
+  },
+  "transformaciones": {
+    "clientes_pais_normalizado": "4",
+    "oficinas_pais_normalizado": "2",
+    "productos_proveedor_nulo": "0",
+    "calendario_inicio": "2006-01-01",
+    "calendario_fin": "2009-12-31"
+  },
+  "recarga": {
+    "hash_antes": "22961b3d826c2d463a9d13edc8a5183b372183676a69ce64b65a1193eaa8ff04",
+    "hash_despues": "22961b3d826c2d463a9d13edc8a5183b372183676a69ce64b65a1193eaa8ff04",
+    "negocio_igual": true,
+    "marca_anterior": "2026-11-24 17:34:35.871402",
+    "marca_nueva": "2026-11-24 17:36:14.291077",
+    "detalles": "318",
+    "duplicados": "0"
+  },
+  "prueba_error": {
+    "referencia_inexistente_detectada": true,
+    "datamart_conservado": true,
+    "staging_restaurado": true,
+    "mensaje": "ERROR 1644 (45000) at line 1: Data Mart: hay detalles sin relacion, cantidad o precio valido."
+  },
+  "analisis": {
+    "producto": [
+      {
+        "id_producto_origen": "AR-008",
+        "nombre_producto": "Thymus Citriodra (Tomillo limón)",
+        "unidades": "450"
+      }
+    ],
+    "categorias": [
+      {
+        "categoria": "Ornamentales",
+        "productos": "154"
+      },
+      {
+        "categoria": "Frutales",
+        "productos": "108"
+      },
+      {
+        "categoria": "Aromáticas",
+        "productos": "10"
+      },
+      {
+        "categoria": "Herramientas",
+        "productos": "4"
+      },
+      {
+        "categoria": "Herbaceas",
+        "productos": "0"
+      }
+    ],
+    "anual": [
+      {
+        "anio": "2006",
+        "pedidos_con_detalle": "2",
+        "detalles": "12",
+        "unidades": "182",
+        "importe": "2120.00"
+      },
+      {
+        "anio": "2007",
+        "pedidos_con_detalle": "5",
+        "detalles": "25",
+        "unidades": "384",
+        "importe": "12593.00"
+      },
+      {
+        "anio": "2008",
+        "pedidos_con_detalle": "21",
+        "detalles": "72",
+        "unidades": "1953",
+        "importe": "33586.00"
+      },
+      {
+        "anio": "2009",
+        "pedidos_con_detalle": "33",
+        "detalles": "69",
+        "unidades": "1630",
+        "importe": "30152.00"
+      }
+    ]
+  },
+  "respaldos": [
+    {
+      "base": "jardineria_ea3",
+      "archivo": "BK_jardineria_ea3.sql",
+      "bytes": 119233,
+      "sha256": "1d4bc86239ad343cf5984f916cba3cb5bffe5213685a0c2c40231dc68a32a05a",
+      "restaurado": true,
+      "tablas": [
+        {
+          "tabla": "categoria_producto",
+          "origen": "5",
+          "destino": "5",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "cliente",
+          "origen": "36",
+          "destino": "36",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "detalle_pedido",
+          "origen": "318",
+          "destino": "318",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "empleado",
+          "origen": "31",
+          "destino": "31",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "oficina",
+          "origen": "9",
+          "destino": "9",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "pago",
+          "origen": "26",
+          "destino": "26",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "pedido",
+          "origen": "115",
+          "destino": "115",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "producto",
+          "origen": "276",
+          "destino": "276",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        }
+      ]
+    },
+    {
+      "base": "staging_jardineria_ea3",
+      "archivo": "BK_staging_jardineria_ea3.sql",
+      "bytes": 142316,
+      "sha256": "cbe84824d407a2d1bfcc72e0265838a7727cf3bb8c24169db45bb02c4c26cc8c",
+      "restaurado": true,
+      "tablas": [
+        {
+          "tabla": "stg_categoria_producto",
+          "origen": "5",
+          "destino": "5",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "stg_cliente",
+          "origen": "36",
+          "destino": "36",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "stg_detalle_pedido",
+          "origen": "318",
+          "destino": "318",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "stg_empleado",
+          "origen": "31",
+          "destino": "31",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "stg_oficina",
+          "origen": "9",
+          "destino": "9",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "stg_pago",
+          "origen": "26",
+          "destino": "26",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "stg_pedido",
+          "origen": "115",
+          "destino": "115",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "stg_producto",
+          "origen": "276",
+          "destino": "276",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        }
+      ]
+    },
+    {
+      "base": "datamart_jardineria_ea3",
+      "archivo": "BK_datamart_jardineria_ea3.sql",
+      "bytes": 197611,
+      "sha256": "c4a0fde76f0056d2d6dd7f7ebed34950203115f59b4f5dc60dc5ea907a95ac51",
+      "restaurado": true,
+      "tablas": [
+        {
+          "tabla": "dimcliente",
+          "origen": "36",
+          "destino": "36",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "dimestado",
+          "origen": "3",
+          "destino": "3",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "dimproducto",
+          "origen": "276",
+          "destino": "276",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "dimtiempo",
+          "origen": "1461",
+          "destino": "1461",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "dimvendedor",
+          "origen": "32",
+          "destino": "32",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        },
+        {
+          "tabla": "factventas",
+          "origen": "318",
+          "destino": "318",
+          "faltantes": "0",
+          "sobrantes": "0",
+          "diferentes": "0"
+        }
+      ]
+    }
+  ],
+  "vista_restaurada": {
+    "detalles": "178",
+    "unidades": "4149",
+    "importe": "78451.00"
+  }
+}
